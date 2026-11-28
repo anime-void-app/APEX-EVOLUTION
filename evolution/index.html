@@ -550,6 +550,11 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   .rv{opacity:1;transform:none}
 }
 </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0a10" />
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true">
@@ -572,6 +577,7 @@ main{padding:24px 0 90px;position:relative;z-index:1}
       <span class="brand__tx">APEX<b>//</b>EVOLUTION<small>ТЕЛО · УМ · СИСТЕМА</small></span>
     </a>
 
+    <div class="gp" title="Общий прогресс за 30 дней"><div class="gp__bar"><span id="gpFill" style="width:0"></span></div><b id="gpV">0%</b></div>
     <div class="xpbar" title="Твой прогресс">
       <div class="xpbar__meta">
         <span class="xpbar__lvl" id="lvlTag">LVL 1</span>
@@ -654,6 +660,21 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     </button>
     <button class="tab" role="tab" aria-selected="false" id="tab-track" data-tab="track">
       <svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 4.5 4.5L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Трекер
+    </button>
+    <button class="tab" role="tab" aria-selected="false" id="tab-recipes" data-tab="recipes">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 9h14l-1.2 9.2A2 2 0 0 1 15.8 20H8.2a2 2 0 0 1-2-1.8L5 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9V6.5M15 9V6.5M8 4.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Рецепты
+    </button>
+    <button class="tab" role="tab" aria-selected="false" id="tab-learn" data-tab="learn">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7.5h7M8 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Академия
+    </button>
+    <button class="tab" role="tab" aria-selected="false" id="tab-checkin" data-tab="checkin">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Чек-ин
+    </button>
+    <button class="tab" role="tab" aria-selected="false" id="tab-stats" data-tab="stats">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Аналитика
+    </button>
+    <button class="tab" role="tab" aria-selected="false" id="tab-tools" data-tab="tools">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 3.5a4.5 4.5 0 0 0 5.9 5.9l-9.4 9.4a3 3 0 0 1-4.2-4.2l9.4-9.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Тулбокс
     </button>
   </div>
 </nav>
@@ -777,6 +798,53 @@ main{padding:24px 0 90px;position:relative;z-index:1}
       </div>
     </div>
 
+
+    <div class="split mt16">
+      <div class="card dbcard">
+        <div class="card__t"><h3>Дашборд системы</h3><small>за 30 дней</small></div>
+        <div class="db">
+          <div class="db__ring">
+            <svg viewBox="0 0 110 110" aria-hidden="true">
+              <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/>
+              <circle class="db__arc" id="dbRing" cx="55" cy="55" r="46" fill="none" stroke="url(#dbg)" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 55 55)"/>
+              <defs><linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b79cf0"/><stop offset="1" stop-color="#e0364f"/></linearGradient></defs>
+            </svg>
+            <div class="db__v"><b id="dbScore">0</b><span>из 100</span></div>
+          </div>
+          <div class="db__parts" id="dbParts"></div>
+        </div>
+        <div class="mt16" id="dbWeek"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__t"><h3>Что показывают данные</h3><small>авто-выводы</small></div>
+        <div id="dbInsights"></div>
+      </div>
+    </div>
+
+    <div class="split mt16">
+      <div class="card">
+        <div class="card__t"><h3>Мой коктейль добавок</h3><small>чек-лист на сегодня</small></div>
+        <div class="supps" id="suppList"></div>
+      </div>
+      <div class="card">
+        <div class="card__t"><h3>Рецепт дня</h3><small id="rcDayMeta">—</small></div>
+        <div id="rcDay"></div>
+      </div>
+    </div>
+
+    <div class="split mt16">
+      <div class="card">
+        <div class="card__t"><h3>Фокус недели</h3><small>автоматически по твоим данным</small></div>
+        <div id="weekFocus"></div>
+      </div>
+      <div class="card">
+        <div class="card__t"><h3>Ревью 7 дней</h3><small>итоги недели</small></div>
+        <div id="weekReview"></div>
+        <p class="fs11 c-dim mt12">Каждое воскресенье система пересчитывает индекс и подсвечивает слабое звено.</p>
+      </div>
+    </div>
     <div class="card mt16" id="homeChalCard" style="display:none">
       <div class="card__t"><h3>Активный челлендж</h3><small id="homeChalMeta">—</small></div>
       <div class="nowbar"><i></i><span id="homeChalTx">—</span></div>
@@ -1920,6 +1988,214 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     </div>
   </section>
 
+
+  <!-- ================= RECIPES ================= -->
+  <section class="panel" id="panel-recipes" role="tabpanel" aria-labelledby="tab-recipes">
+    <div class="phead">
+      <div>
+        <span class="kicker"><i></i>кухня системы</span>
+        <h1>Рецепты</h1>
+        <p>Быстро, из простых продуктов, с честными КБЖУ. Фильтруй по приёму пищи и цели — и добавляй в дневник одним тапом.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="seg" id="rcSeg">
+        <button class="is-active" data-rc="all">Все</button>
+        <button data-rc="breakfast">Завтрак</button>
+        <button data-rc="lunch">Обед</button>
+        <button data-rc="dinner">Ужин</button>
+        <button data-rc="snack">Перекус</button>
+      </div>
+      <div class="seg" id="rcGoal">
+        <button class="is-active" data-rg="all">Любая цель</button>
+        <button data-rg="cut">Похудение</button>
+        <button data-rg="gain">Набор</button>
+        <button data-rg="quick">15 минут</button>
+      </div>
+    </div>
+
+    <div class="rcgrid" id="rcList"></div>
+
+    <div class="card mt16">
+      <div class="card__t"><h3>Собери свой приём пищи</h3><small>из базы продуктов</small></div>
+      <p class="fs12 c-dim mb12">Добавляй продукты из библиотеки — состав КБЖУ посчитается сам.</p>
+      <div class="row2" style="align-items:end">
+        <label class="fld"><span>Продукт</span><select class="input" id="bdFood"></select></label>
+        <label class="fld"><span>Граммы</span><input class="input" id="bdQty" type="number" value="100" min="1" max="2000" /></label>
+      </div>
+      <button class="btn btn--silver w100 mt12" id="bdAdd">Добавить в подбор</button>
+      <div id="bdItems" class="bd__items mt12"></div>
+      <div class="bd__sum" id="bdSum"><span>0 ккал</span><span>Б 0 · Ж 0 · У 0</span></div>
+      <button class="btn btn--mint w100 mt12" id="bdSave">Записать в дневник питания</button>
+    </div>
+  </section>
+
+  <!-- ================= LEARN ================= -->
+  <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
+    <div class="phead">
+      <div>
+        <span class="kicker"><i></i>база знаний</span>
+        <h1>Академия</h1>
+        <p>Короткие уроки без воды: что реально влияет на тело, сон, кожу и мозг. Читай по 3 минуты в день.</p>
+      </div>
+      <div class="learn__stat"><b id="learnDone">0</b><span>из <span id="learnTotal">0</span> прочитано</span></div>
+    </div>
+    <div class="learn__bar"><span id="learnFill" style="width:0"></span></div>
+    <div class="grid g3 mt16" id="learnCat"></div>
+    <div class="seg mt16" id="lsSeg">
+      <button class="is-active" data-ls="all">Все уроки</button>
+      <button data-ls="new">Непрочитанные</button>
+      <button data-ls="done">Прочитанные</button>
+    </div>
+    <div class="lcards" id="lessonList"></div>
+  </section>
+
+  <!-- ================= CHECK-IN ================= -->
+  <section class="panel" id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin">
+    <div class="phead">
+      <div>
+        <span class="kicker"><i></i>честный пульс дня</span>
+        <h1>Чек-ин</h1>
+        <p>60 секунд честности с собой. Отвечай каждый день — система увидит, где ты реально проседаешь.</p>
+      </div>
+      <div class="ci__streak"><b id="ciStreak">0</b><span>дней подряд</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card__t"><h3>Как ты сегодня?</h3><small id="ciDate">—</small></div>
+      <div class="ci__scale" id="ciMood" data-key="mood"></div>
+      <div class="ci__rows">
+        <div class="ciRow"><span>Энергия</span><div class="ciPips" id="ciEnergy" data-key="energy"></div></div>
+        <div class="ciRow"><span>Стресс</span><div class="ciPips" id="ciStress" data-key="stress"></div></div>
+        <div class="ciRow"><span>Мотивация</span><div class="ciPips" id="ciMotiv" data-key="motiv"></div></div>
+        <div class="ciRow"><span>Голод</span><div class="ciPips" id="ciHunger" data-key="hunger"></div></div>
+      </div>
+      <label class="fld mt12"><span>Чем запомнился день (необязательно)</span>
+        <input class="input" id="ciNote" placeholder="Например: тяжело встал, но тренировка вытащила" maxlength="120" /></label>
+      <button class="btn btn--mint w100 mt12" id="ciSave">Сохранить чек-ин</button>
+    </div>
+
+    <div class="card mt16">
+      <div class="card__t"><h3>Как ты себя чувствовал</h3><small>7 дней</small></div>
+      <div id="ciChart" class="ci__chart"></div>
+    </div>
+
+    <div class="split mt16">
+      <div class="card" id="ciInsights"><div class="card__t"><h3>Что видно по чек-инам</h3><small>авто-выводы</small></div><div id="ciInsightsBody"></div></div>
+      <div class="card"><div class="card__t"><h3>История</h3><small>последние записи</small></div><div id="ciHistory" class="ci__hist"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats">
+    <div class="phead">
+      <div>
+        <span class="kicker"><i></i>полная картина</span>
+        <h1>Аналитика</h1>
+        <p>Сводка по всем системам: привычки, тренировки, питание, сон и XP в одном полотне. Плюс месячный отчёт для печати.</p>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="printBtn">Печать отчёта</button>
+    </div>
+
+    <div class="statgrid" id="statGrid"></div>
+
+    <div class="split mt16">
+      <div class="card">
+        <div class="card__t"><h3>Привычки: 8 недель</h3><small>каждая строка — неделя</small></div>
+        <div id="statHabits" class="heatmx"></div>
+      </div>
+      <div class="card">
+        <div class="card__t"><h3>Тренировки по неделям</h3><small>подходы · объём</small></div>
+        <div id="statTrain" class="barsv"></div>
+      </div>
+    </div>
+
+    <div class="card mt16">
+      <div class="card__t"><h3>Калории за 14 дней</h3><small id="statKcalMeta">—</small></div>
+      <div id="statKcal" class="barsv barsv--kcal"></div>
+    </div>
+
+    <div class="card mt16">
+      <div class="card__t"><h3>Сон за 14 дней</h3><small id="statSleepMeta">—</small></div>
+      <div id="statSleep" class="barsv barsv--sleep"></div>
+    </div>
+
+    <div class="grid g3 mt16">
+      <div class="card"><div class="metric"><span class="metric__k">Выполнение плана</span><span class="metric__v" id="stPlan">—</span></div><div class="mini__bar"><span id="stPlanBar" style="width:0"></span></div></div>
+      <div class="card"><div class="metric"><span class="metric__k">Средний сон</span><span class="metric__v" id="stSleepAvg">—</span></div><div class="mini__bar"><span id="stSleepBar" style="width:0"></span></div></div>
+      <div class="card"><div class="metric"><span class="metric__k">Дней с тренировкой</span><span class="metric__v" id="stTrainDays">—</span></div><div class="mini__bar"><span id="stTrainBar" style="width:0"></span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
+    <div class="phead">
+      <div>
+        <span class="kicker"><i></i>калькуляторы и бэкап</span>
+        <h1>Тулбокс</h1>
+        <p>Всё, что нужно посчитать в моменте: 1ПМ, ИМТ, калории, зоны пульса, темп бега. Плюс управление данными.</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="card tool">
+        <div class="card__t"><h3>Оценка 1ПМ</h3><small>формула Эпли</small></div>
+        <div class="row2"><label class="fld"><span>Вес</span><input class="input" id="t1rmW" type="number" value="100" /></label>
+          <label class="fld"><span>Повторы</span><input class="input" id="t1rmR" type="number" value="5" /></label></div>
+        <button class="btn btn--silver w100 mt12" data-tool="1rm">Посчитать</button>
+        <div class="tool__out" id="o1rm"></div>
+      </div>
+
+      <div class="card tool">
+        <div class="card__t"><h3>Зоны пульса</h3><small>по возрасту</small></div>
+        <div class="row2"><label class="fld"><span>Возраст</span><input class="input" id="tHrA" type="number" value="25" /></label>
+          <label class="fld"><span>Пульс покоя</span><input class="input" id="tHrR" type="number" value="55" /></label></div>
+        <button class="btn btn--silver w100 mt12" data-tool="hr">Посчитать</button>
+        <div class="tool__out" id="oHr"></div>
+      </div>
+
+      <div class="card tool">
+        <div class="card__t"><h3>Темп и скорость</h3><small>бег / ходьба</small></div>
+        <div class="row3"><label class="fld"><span>Дистанция, км</span><input class="input" id="tPaceD" type="number" value="5" /></label>
+          <label class="fld"><span>Минуты</span><input class="input" id="tPaceM" type="number" value="30" /></label>
+          <label class="fld"><span>Секунды</span><input class="input" id="tPaceS" type="number" value="0" /></label></div>
+        <button class="btn btn--silver w100 mt12" data-tool="pace">Посчитать</button>
+        <div class="tool__out" id="oPace"></div>
+      </div>
+
+      <div class="card tool">
+        <div class="card__t"><h3>Сколько до цели</h3><small>дефицит/профицит</small></div>
+        <div class="row2"><label class="fld"><span>Вес сейчас</span><input class="input" id="tGoalNow" type="number" step="0.1" /></label>
+          <label class="fld"><span>Целевой вес</span><input class="input" id="tGoalTgt" type="number" step="0.1" /></label></div>
+        <label class="fld mt12"><span>Темп, кг в неделю</span>
+          <select class="input" id="tGoalRate"><option value="0.25">0.25 — мягко</option><option value="0.5" selected>0.5 — норма</option><option value="0.75">0.75 — быстро</option></select></label>
+        <button class="btn btn--silver w100 mt12" data-tool="goal">Посчитать</button>
+        <div class="tool__out" id="oGoal"></div>
+      </div>
+
+      <div class="card tool">
+        <div class="card__t"><h3>Нормы воды и белка</h3><small>по весу</small></div>
+        <div class="row2"><label class="fld"><span>Вес, кг</span><input class="input" id="tW3" type="number" step="0.1" /></label>
+          <label class="fld"><span>Активность</span><select class="input" id="tAct3"><option value="1">Низкая</option><option value="2" selected>Средняя</option><option value="3">Высокая</option></select></label></div>
+        <button class="btn btn--silver w100 mt12" data-tool="norm">Посчитать</button>
+        <div class="tool__out" id="oNorm"></div>
+      </div>
+
+      <div class="card tool">
+        <div class="card__t"><h3>Бэкап данных</h3><small>JSON-файл</small></div>
+        <p class="fs12 c-dim">Скачай копию прогресса или перенеси его на другое устройство. Фото-прогресс тоже сохраняется.</p>
+        <div class="tool__btns">
+          <button class="btn btn--ghost" id="tExport">Скачать бэкап</button>
+          <button class="btn btn--ghost" id="tImportBtn">Загрузить бэкап</button>
+        </div>
+        <input type="file" id="tImport" accept="application/json" hidden />
+        <div class="tool__out" id="oBackup"><span class="fs11 c-dim">Последний бэкап: не делался</span></div>
+        <button class="btn btn--ghost w100 mt12" id="tDemo" style="color:var(--rose)">Заполнить демо-данными</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -1974,13 +2250,23 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   <button data-tab="home" class="is-active"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>База</button>
   <button data-tab="train"><svg viewBox="0 0 24 24" fill="none"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Трен</button>
   <button data-tab="food"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 11v10M17 3c-1.7 1-2.5 2.6-2.5 5s.8 3.5 2.5 4v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Еда</button>
-  <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none"><path d="m7 15 4-5 3 3 5-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Прогресс</button>
-  <button data-tab="track"><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 4.5 4.5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Трекер</button>
+  <button data-tab="checkin"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Чек-ин</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none"><path d="m7 15 4-5 3 3 5-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Прогресс<i class="dock__badge" id="dockProg">0%</i></button>
+  <button id="dockMore" aria-label="Все разделы"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>Ещё</button>
 </nav>
 
 <button class="fab" id="fab" aria-label="Быстрая отметка привычек" title="Быстрая отметка (Q)">
   <svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 4.5 4.5L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+
+<div class="moresheet" id="moreSheet" aria-hidden="true">
+  <div class="moresheet__box" role="dialog" aria-modal="true" aria-label="Все разделы">
+    <div class="moresheet__grab"></div>
+    <h3 style="font-size:16px;margin-bottom:12px">Все разделы</h3>
+    <div class="moresheet__grid" id="moreGrid"></div>
+    <button class="btn btn--ghost w100 mt12" id="moreClose">Закрыть</button>
+  </div>
+</div>
 
 <div class="sheet" id="quickSheet" aria-hidden="true">
   <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
@@ -2083,7 +2369,16 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     weightLog: [],
     swaps: {},
     xp: 0,
-    startDate: todayKey()
+    startDate: todayKey(),
+    /* v6 */
+    lessons: [],
+    checkins: {},
+    recipesFav: [],
+    supp: {},
+    bd: [],
+    lastBackup: null,
+    prSeen: {},
+    waterGoalMl: null
   };
 
   function load() {
@@ -2165,6 +2460,20 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     if (name === 'challenges') renderChallenges();
     if (name === 'progress') renderProgress();
     if (name === 'metrics') renderMetrics();
+    if (name === 'recipes') renderRecipes();
+    if (name === 'learn') renderLearn();
+    if (name === 'checkin') renderCheckin();
+    if (name === 'stats') renderAnalytics();
+    if (name === 'tools') {
+      renderBackupInfo(); renderSupp();
+      const w = (S.weightLog.length ? S.weightLog[S.weightLog.length - 1].w : S.body.weight);
+      const gn = $('#tGoalNow'), gt = $('#tGoalTgt'), tw = $('#tW3'), ta = $('#tHrA');
+      if (gn && !gn.value) gn.value = w;
+      if (gt && !gt.value) gt.value = Math.round(w - 6);
+      if (tw && !tw.value) tw.value = w;
+      if (ta && !ta.value) ta.value = S.body.age;
+      runTool('goal'); runTool('norm');
+    }
     requestAnimationFrame(reveal);
   }
   document.addEventListener('click', (e) => {
@@ -3495,7 +3804,7 @@ main{padding:24px 0 90px;position:relative;z-index:1}
       </article>`).join('');
     /* автопрокрутка на мобиле */
     const strip = $('#banners');
-    if (strip && window.innerWidth < 760) {
+    if (strip && window.innerWidth < 760 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       clearInterval(window.__bnT);
       window.__bnT = setInterval(() => {
         if (!strip.isConnected || strip.matches(':hover')) return;
@@ -3644,6 +3953,18 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     calcPlates();
     applyLum();
     renderNowBar();
+    renderGlobalProgress();
+    renderDashboard();
+    renderRecipes();
+    renderBd();
+    renderLearn();
+    renderCheckin();
+    renderAnalytics();
+    renderSupp();
+    renderBackupInfo();
+    renderRecipeOfDay();
+    renderWeekFocus();
+    renderWeekReview();
   }
 
 
@@ -4512,7 +4833,20 @@ main{padding:24px 0 90px;position:relative;z-index:1}
       { i: '💧', t: 'Вода', d: 'выпить норму за день', v: todayWater(), max: Math.round(calcBody().water * 1000) },
       { i: '🧠', t: 'Мозг в тонусе', d: '10 раундов тренажёров', v: S.mind.reaction.length + S.mind.memory.length + S.mind.math.length, max: 10 },
       { i: '🎯', t: 'Цели', d: 'выбрать 3 направления', v: S.goals.length, max: 3 },
-      { i: '⭐', t: 'Уровень 5', d: '500 XP', v: S.xp, max: 500 }
+      { i: '⭐', t: 'Уровень 5', d: '500 XP', v: S.xp, max: 500 },
+      /* v6 */
+      { i: '📚', t: 'Читатель', d: 'пройти 10 уроков академии', v: (S.lessons || []).length, max: 10 },
+      { i: '🎓', t: 'Выпускник', d: 'пройти все уроки', v: (S.lessons || []).length, max: LESSONS.length },
+      { i: '💚', t: 'Честность с собой', d: '10 чек-инов', v: Object.keys(S.checkins || {}).length, max: 10 },
+      { i: '🍳', t: 'На кухне', d: 'открыть 5 рецептов', v: (S.recipesFav || []).length + (S.meals && Object.values(S.meals).flat().filter((m) => m.n && m.n.length > 18).length ? 5 : 0), max: 5 },
+      { i: '🚩', t: 'Испытатель', d: 'закрыть 2 челленджа', v: Object.values(S.challenges || {}).filter((c) => c.done).length, max: 2 },
+      { i: '📸', t: 'Для себя', d: '3 фото-прогресса', v: (S.photos || []).length, max: 3 },
+      { i: '📊', t: 'Аналитик', d: '10 чек-инов и 4 недели данных', v: Object.keys(S.checkins || {}).length, max: 10 },
+      { i: '💊', t: 'Дисциплина добавок', d: '7 дней чек-листа добавок', v: Object.keys(S.supp || {}).length, max: 7 },
+      { i: '🧪', t: 'Кулинар', d: '3 собственных подбора еды', v: (S.bd || []).length ? 1 : 0, max: 1 },
+      { i: '🗂', t: 'Бэкап сделан', d: 'сохранить копию данных', v: S.lastBackup ? 1 : 0, max: 1 },
+      { i: '🏅', t: 'Постоянство', d: 'серия 30 дней', v: streak(), max: 30 },
+      { i: '⏱', t: 'Сон 7 ночей', d: 'записать 7 ночей сна', v: Object.keys(S.sleepLog || {}).length, max: 7 }
     ];
     return list;
   }
@@ -4885,7 +5219,7 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   /* =========================================================
      v5: умный поиск (командная палитра)
      ========================================================= */
-  const TAB_RU = { home: 'База', goals: 'Цели', body: 'Тело', train: 'Тренировки', food: 'Питание', sleep: 'Сон', looks: 'Внешность', mind: 'Интеллект', plan: '90 дней', library: 'Библиотека', challenges: 'Челленджи', progress: 'Прогресс', metrics: 'Замеры', track: 'Трекер' };
+  const TAB_RU = { home: 'База', goals: 'Цели', body: 'Тело', train: 'Тренировки', food: 'Питание', sleep: 'Сон', looks: 'Внешность', mind: 'Интеллект', plan: '90 дней', library: 'Библиотека', challenges: 'Челленджи', progress: 'Прогресс', metrics: 'Замеры', track: 'Трекер', recipes: 'Рецепты', learn: 'Академия', checkin: 'Чек-ин', stats: 'Аналитика', tools: 'Тулбокс' };
   function openPalette(open) {
     const p = $('#palette');
     if (!p) return;
@@ -4904,6 +5238,8 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     GOALS.forEach((g) => items.push({ t: g.t, s: 'цель', a: () => { toggleGoal(g.id); showTab('goals'); }, ico: '◎' }));
     LIB.ex.forEach((e) => items.push({ t: e.n, s: 'упражнение', a: () => { showTab('library'); libSetTab('ex'); setTimeout(() => { const i = $('#libSearch'); if (i) { i.value = e.n; libRender(); } }, 200); }, ico: '▸' }));
     LIB.food.forEach((f) => items.push({ t: f.n, s: 'продукт · ' + f.k + ' ккал', a: () => { showTab('library'); libSetTab('food'); setTimeout(() => { const i = $('#libSearch'); if (i) { i.value = f.n; libRender(); } }, 200); }, ico: '◈' }));
+    (typeof LESSONS !== 'undefined' ? LESSONS : []).forEach((l) => items.push({ t: l.t, s: 'урок · ' + l.min + ' мин', a: () => openLesson(l.id), ico: '▭' }));
+    (typeof RECIPES !== 'undefined' ? RECIPES : []).forEach((r) => items.push({ t: r.n, s: 'рецепт · ' + r.kcal + ' ккал', a: () => openRecipe(r.id), ico: '◍' }));
     ['записать воду', 'записать вес', 'записать еду', 'записать сон', 'добавить фото', 'новый замер'].forEach((x) => items.push({ t: x, s: 'быстрое действие', a: () => { const qa = { 'записать воду': 'water', 'записать вес': 'weight', 'записать еду': 'meal', 'записать сон': 'sleep', 'добавить фото': 'photo', 'новый замер': 'weight' }[x]; const el = document.querySelector('[data-qa="' + qa + '"]'); if (el) el.click(); }, ico: '⚡' }));
     const filtered = !query ? items.slice(0, 12) : items.filter((i) => (i.t + ' ' + i.s).toLowerCase().includes(query)).slice(0, 14);
     box.innerHTML = filtered.length ? filtered.map((i, idx) => `
@@ -4970,6 +5306,968 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     if (k !== 'export' && k !== 'onb' && k !== 'reset') openSettings();
   });
 
+
+  /* =========================================================
+     v6: РЕЦЕПТЫ
+     ========================================================= */
+  const RECIPES = [
+    { id: 'r1', n: 'Омлет с творогом и шпинатом', cat: 'breakfast', goal: 'cut', t: 12, kcal: 340, p: 32, f: 18, c: 8,
+      ing: ['3 яйца', '60 г творога 5%', 'горсть шпината', '1 ч.л. масла', 'соль, перец'],
+      st: ['Взбей яйца с творогом до однородности.', 'Шпинат припусти на масле 30 секунд.', 'Залей яйцами, готовь на малом огне 4–5 минут под крышкой.'],
+      why: '32 г белка на 340 ккал — идеальный завтрак на дефиците без голода до обеда.' },
+    { id: 'r2', n: 'Овсянка с ягодами и корицей', cat: 'breakfast', goal: 'all', t: 8, kcal: 380, p: 14, f: 8, c: 62,
+      ing: ['60 г овсяных хлопьев', '200 мл молока', '100 г ягод', 'корица', '10 г орехов'],
+      st: ['Хлопья залей молоком, вари 5 минут, помешивая.', 'Сними с огня, добавь ягоды и корицу.', 'Сверху — орехи. Сахар не нужен: корица усиливает сладость.'],
+      why: 'Медленные углеводы + клетчатка: стабильная энергия на 3–4 часа.' },
+    { id: 'r3', n: 'Тост с авокадо и яйцом', cat: 'breakfast', goal: 'all', t: 7, kcal: 330, p: 16, f: 20, c: 24,
+      ing: ['2 ломтика цельнозернового хлеба', '½ авокадо', '2 яйца', 'лимонный сок', 'перец чили'],
+      st: ['Подсуши хлеб на сухой сковороде.', 'Авокадо разомни с лимоном и перцем.', 'Сверху — яйцо пашот или глазунья.'],
+      why: 'Полезные жиры + белок: сытость и ровный сахар в крови.' },
+    { id: 'r4', n: 'Сырники без сахара', cat: 'breakfast', goal: 'gain', t: 20, kcal: 430, p: 34, f: 16, c: 40,
+      ing: ['200 г творога 5%', '1 яйцо', '30 г овсяной муки', 'ванилин', 'ягоды для подачи'],
+      st: ['Смешай творог, яйцо, муку и ванилин.', 'Сформируй 4 сырника.', 'Обжарь по 2–3 минуты с каждой стороны на среднем огне.'],
+      why: '34 г белка и минимум сахара — десерт, который работает на мышцы.' },
+    { id: 'r5', n: 'Куриная грудка с гречкой', cat: 'lunch', goal: 'cut', t: 25, kcal: 520, p: 52, f: 12, c: 52,
+      ing: ['180 г куриной грудки', '60 г гречки (сухой)', '1 ч.л. масла', 'специи', 'зелень'],
+      st: ['Гречку отвари 15 минут.', 'Грудку разрежь вдоль, посоли, обжарь по 5 минут.', 'Дай мясу отдохнуть 3 минуты — останется сочным.'],
+      why: 'Классика для дефицита: 52 г белка и объём еды на 520 ккал.' },
+    { id: 'r6', n: 'Боул с лососем и киноа', cat: 'lunch', goal: 'all', t: 22, kcal: 610, p: 40, f: 26, c: 54,
+      ing: ['150 г лосося', '60 г киноа', 'огурец', '½ авокадо', 'йогуртовый соус'],
+      st: ['Киноа промой и отвари 12 минут.', 'Лосось запеки 12 минут при 200 °C.', 'Собери боул слоями, полей соусом.'],
+      why: 'Омега-3 + полноценный белок: поддержка кожи, суставов и восстановления.' },
+    { id: 'r7', n: 'Паста с индейкой и томатами', cat: 'lunch', goal: 'gain', t: 25, kcal: 700, p: 46, f: 18, c: 88,
+      ing: ['80 г пасты (сухой)', '150 г фарша индейки', '200 г томатов', 'чеснок', 'пармезан 10 г'],
+      st: ['Поставь пасту вариться.', 'Индейку обжарь с чесноком, добавь томаты.', 'Смешай с пастой, посыпь пармезаном.'],
+      why: '700 ккал и 46 г белка — рабочий обед на наборе массы.' },
+    { id: 'r8', n: 'Салат с тунцом и фасолью', cat: 'lunch', goal: 'cut', t: 10, kcal: 390, p: 36, f: 14, c: 30,
+      ing: ['1 банка тунца в воде', '100 г фасоли', 'помидоры', 'красный лук', 'лимон + оливковое масло'],
+      st: ['Слей жидкость с тунца и фасоли.', 'Нарежь овощи крупно.', 'Заправь лимоном и чайной ложкой масла.'],
+      why: 'Много белка и клетчатки на 390 ккал — обед без тяжести.' },
+    { id: 'r9', n: 'Запечённая рыба с овощами', cat: 'dinner', goal: 'cut', t: 30, kcal: 420, p: 44, f: 16, c: 22,
+      ing: ['200 г белой рыбы', 'кабачок, перец, брокколи', '1 ст.л. масла', 'лимон', 'травы'],
+      st: ['Разогрей духовку до 200 °C.', 'Овощи перемешай с маслом и специями.', 'Запекай рыбу и овощи 20 минут на одном противне.'],
+      why: 'Лёгкий ужин: белок + клетчатка, без тяжести перед сном.' },
+    { id: 'r10', n: 'Куриный суп с овощами', cat: 'dinner', goal: 'all', t: 35, kcal: 300, p: 30, f: 9, c: 22,
+      ing: ['150 г курицы', 'морковь, лук, сельдерей', '1 картофелина', 'зелень', 'лавровый лист'],
+      st: ['Курицу залей водой, доведи до кипения, сними пену.', 'Добавь овощи, вари 20 минут.', 'В конце — зелень и соль по вкусу.'],
+      why: 'Тёплый объём еды при низкой калорийности — помогает на дефиците.' },
+    { id: 'r11', n: 'Омлет-маффины на неделю', cat: 'dinner', goal: 'all', t: 25, kcal: 280, p: 26, f: 17, c: 6,
+      ing: ['6 яиц', '100 г творога', 'перец, шпинат', 'форма для маффинов'],
+      st: ['Смешай яйца, творог и овощи.', 'Разлей по форме.', 'Запекай 18 минут при 190 °C. Храни 4 дня.'],
+      why: 'Заготовка: 6 порций белка, которые не надо готовить утром.' },
+    { id: 'r12', n: 'Стейк с салатом', cat: 'dinner', goal: 'gain', t: 18, kcal: 640, p: 52, f: 44, c: 8,
+      ing: ['200 г говядины', 'руккола', 'помидоры черри', 'оливковое масло', 'крупная соль'],
+      st: ['Мясо достань из холодильника за 20 минут.', 'Обжарь по 3 минуты на сильном огне с каждой стороны.', 'Дай отдохнуть 5 минут, нарежь против волокон.'],
+      why: 'Железо, креатин и белок — ужин для силы и восстановления.' },
+    { id: 'r13', n: 'Йогурт с орехами', cat: 'snack', goal: 'all', t: 3, kcal: 240, p: 18, f: 14, c: 12,
+      ing: ['170 г греческого йогурта', '15 г миндаля', 'корица'],
+      st: ['Выложи йогурт в миску.', 'Добавь орехи и корицу.'],
+      why: 'Белок + жир: перекус, который не запускает качели сахара.' },
+    { id: 'r14', n: 'Протеиновый шейк', cat: 'snack', goal: 'gain', t: 2, kcal: 320, p: 30, f: 9, c: 30,
+      ing: ['30 г протеина', '250 мл молока', '½ банана', 'лёд'],
+      st: ['Всё в блендер.', 'Взбивай 20 секунд.'],
+      why: 'Быстрый способ добрать белок, когда нет времени на еду.' },
+    { id: 'r15', n: 'Хумус с морковью', cat: 'snack', goal: 'cut', t: 5, kcal: 180, p: 6, f: 11, c: 16,
+      ing: ['3 ст.л. хумуса', 'морковь, огурец', 'паприка'],
+      st: ['Нарежь овощи палочками.', 'Подавай с хумусом.'],
+      why: 'Клетчатка и объём: перекус, который реально насыщает.' },
+    { id: 'r16', n: 'Творог с ягодами', cat: 'snack', goal: 'cut', t: 3, kcal: 190, p: 24, f: 5, c: 12,
+      ing: ['200 г творога 2%', '100 г ягод', 'корица'],
+      st: ['Смешай творог с ягодами.', 'Посыпь корицей.'],
+      why: '24 г белка за 3 минуты — лучший ночной перекус для мышц.' },
+    { id: 'r17', n: 'Рис с креветками и овощами', cat: 'lunch', goal: 'all', t: 22, kcal: 540, p: 38, f: 12, c: 68,
+      ing: ['60 г риса (сухой)', '150 г креветок', 'перец, горошек', 'соевый соус', 'чеснок'],
+      st: ['Отвари рис.', 'Креветки обжарь 2 минуты с чесноком.', 'Добавь овощи и рис, заправь соевым соусом.'],
+      why: 'Лёгкий белок и углеводы для тренировочного дня.' },
+    { id: 'r18', n: 'Греческий салат с фетой', cat: 'dinner', goal: 'all', t: 10, kcal: 350, p: 16, f: 24, c: 18,
+      ing: ['помидоры', 'огурец', '50 г феты', 'оливки', 'оливковое масло, орегано'],
+      st: ['Нарежь овощи крупно.', 'Добавь фету и оливки.', 'Заправь маслом и орегано.'],
+      why: 'Средиземноморский стиль питания связан с лучшими маркерами здоровья.' }
+  ];
+
+  /* =========================================================
+     v6: УРОКИ (Академия)
+     ========================================================= */
+  const LESSONS = [
+    { id: 'l1', cat: 'body', t: 'Как реально растут мышцы', min: 3,
+      b: ['Мышца растёт не на тренировке, а после неё. Нагрузка создаёт «запрос» на рост, а сон, белок и отдых его реализуют.',
+          'Оптимальный объём для натурального тренинга: 10–20 подходов на мышечную группу в неделю, разбитых на 2 тренировки.',
+          'Белок: 1.6–2.2 г на кг веса в сутки. Больше — не вредно, но и не помогает сильнее.',
+          'Прогрессия — единственный обязательный принцип: каждую неделю чуть больше вес, повтор или качество техники.'] },
+    { id: 'l2', cat: 'body', t: 'Почему весы врут', min: 2,
+      b: ['Вес тела за день колеблется на 1–2 кг из-за воды, соли, углеводов и содержимого кишечника.',
+          'Одна цифра ничего не говорит. Смотри на среднее за 7 дней и сравнивай недели между собой.',
+          'Если среднее за 2–3 недели не движется — меняй не тренировки, а калории на 10%.'] },
+    { id: 'l3', cat: 'body', t: 'Дефицит без потери мышц', min: 3,
+      b: ['Дефицит 15–20% от нормы — самый устойчивый: теряешь жир, сохраняешь силу.',
+          'Белок поднимай до 2.2 г/кг — он защищает мышцы при дефиците.',
+          'Силовые обязательны: без них организм утилизирует мышцы вместе с жиром.',
+          'Кардио — инструмент, а не наказание: 2–3 сессии по 25–30 минут достаточно.'] },
+    { id: 'l4', cat: 'body', t: 'Разминка, которая работает', min: 2,
+      b: ['5 минут легкого кардио — поднять пульс и температуру тела.',
+          'Суставная гимнастика: круги плечами, тазом, наклоны — без резких движений.',
+          '2 разминочных подхода с 50% рабочего веса в первом упражнении.',
+          'Растяжка до тренировки не снижает травмы — оставь её на после.'] },
+    { id: 'l5', cat: 'body', t: 'Сколько отдыхать между подходами', min: 2,
+      b: ['Тяжёлые базовые (присед, тяга, жим): 2–3 минуты — так ты сохраняешь силу в подходе.',
+          'Средние и изолирующие: 60–90 секунд.',
+          'Отдых короче 45 секунд не «сжигает больше жира» — он просто портит следующий подход.'] },
+    { id: 'l6', cat: 'sleep', t: 'Сон — главный анаболик', min: 3,
+      b: ['При сне менее 6 часов тестостерон падает на 10–15%, а кортизол растёт.',
+          'Мышцы восстанавливаются в глубокой фазе сна — без неё тренировки работают вполсилы.',
+          '7.5–9 часов — диапазон, в котором большинство людей чувствует себя лучше всего.',
+          'Постоянное время подъёма важнее времени отхода: циркадные ритмы любят предсказуемость.'] },
+    { id: 'l7', cat: 'sleep', t: 'Свет утром, тьма вечером', min: 2,
+      b: ['10 минут яркого света в первый час после подъёма — самый мощный «якорь» ритма.',
+          'За 2 часа до сна приглуши свет и убери яркие экраны.',
+          'Мелатонин вырабатывается в темноте: даже слабый свет от зарядки может мешать засыпанию.'] },
+    { id: 'l8', cat: 'sleep', t: 'Кофеин: когда стоп', min: 2,
+      b: ['Период полувыведения кофеина — 5–6 часов. Чашка в 16:00 наполовину ещё в крови к 21:30.',
+          'Стоп-время: за 8–10 часов до сна.',
+          'Кофеин не заменяет сон, а маскирует его нехватку — долг всё равно придётся отдавать.'] },
+    { id: 'l9', cat: 'food', t: 'Белок: сколько и когда', min: 2,
+      b: ['Цель — 1.6–2.2 г/кг в сутки, разбитые на 3–4 приёма по 25–40 г.',
+          'Распределение важнее «окна после тренировки»: общий объём за день решает больше.',
+          'Источники: яйца, творог, курица, рыба, мясо, бобовые, протеин как удобство, а не основа.'] },
+    { id: 'l10', cat: 'food', t: 'Углеводы не враг', min: 2,
+      b: ['Углеводы — топливо тренировки: они удерживают воду в мышцах и дают силу.',
+          'На дефиците оставляй 3–4 г/кг, на наборе — 5–7 г/кг.',
+          'Выбирай сложные источники: крупы, картофель, овощи, фрукты — они дают клетчатку и сытость.'] },
+    { id: 'l11', cat: 'food', t: 'Жиры и гормоны', min: 2,
+      b: ['Жиры нужны для гормонов: ниже 0.6 г/кг надолго уходить не стоит.',
+          'Ориентир — 25–30% калорий: оливковое масло, орехи, авокадо, рыба, яйца.',
+          'Трансжиры и жарка во фритюре — то, что действительно стоит сокращать.'] },
+    { id: 'l12', cat: 'food', t: 'Вода и соль', min: 2,
+      b: ['Вода: 30–40 мл на кг веса, плюс 500 мл на час тренировки.',
+          'Соль не «задерживает жир» — она удерживает воду, и это нормально.',
+          'Признак обезвоживания: тёмная моча и падение силы в зале на 5–10%.'] },
+    { id: 'l13', cat: 'mind', t: 'Как работает память', min: 3,
+      b: ['Память укрепляется при извлечении, а не при перечитывании: проверяй себя, а не подчёркивай.',
+          'Интервальные повторения: 1 день → 3 дня → 7 дней → 21 день.',
+          'Сон консолидирует память: учить перед сном эффективнее, чем утром.'] },
+    { id: 'l14', cat: 'mind', t: 'Глубокая работа', min: 3,
+      b: ['Один блок 90 минут без уведомлений даёт больше, чем 4 часа в режиме переключений.',
+          'Мозгу нужно 15–20 минут, чтобы войти в концентрацию — не проверяй телефон «на секунду».',
+          'Планируй 1–2 блока в день; остальное — встречи, рутина, переписки.'] },
+    { id: 'l15', cat: 'mind', t: 'Реакция и координация', min: 2,
+      b: ['Время реакции тренируется: 10 минут в день с тренажёрами дают заметный прогресс за месяц.',
+          'Тренируй не только скорость ответа, но и точность — поспешность даёт ошибки.',
+          'Сон и кофеин влияют на реакцию сильнее, чем сама тренировка.'] },
+    { id: 'l16', cat: 'mind', t: 'Стресс, который помогает', min: 2,
+      b: ['Короткий стресс (холод, нагрузка, дедлайн) тренирует устойчивость.',
+          'Хронический стресс разрушает сон, аппетит и восстановление.',
+          'Практика: 2 минуты медленного дыхания 4-6 (вдох 4, выдох 6) перед сном.'] },
+    { id: 'l17', cat: 'looks', t: 'Кожа: 4 работающих шага', min: 3,
+      b: ['Очищение — мягкое средство без спирта, 2 раза в день.',
+          'Увлажнение — крем с керамидами или гиалуроновой кислотой.',
+          'Защита — SPF 30+ каждый день, даже зимой: 80% старения — фотостарение.',
+          'Активы — ретиноид вечером 2–3 раза в неделю, ниацинамид утром. Вводи по одному.'] },
+    { id: 'l18', cat: 'looks', t: 'Осанка и «выглядеть выше»', min: 2,
+      b: ['Осанка = сила спины + мобильность грудного отдела + привычка.',
+          'Ежедневно: 2 минуты «стена» (затылок, лопатки, таз), 10 отведений лопаток.',
+          'Сон на невысокой подушке и экран на уровне глаз убирают «компьютерную шею».'] },
+    { id: 'l19', cat: 'looks', t: 'Стрижка и уход без фанатизма', min: 2,
+      b: ['Форма важнее длины: стрижка раз в 4–6 недель держит вид.',
+          'Затылок и виски — зоны, которые выдают неаккуратность.',
+          'Борода: триммер 3–5 мм, линия шеи на два пальца выше кадыка.'] },
+    { id: 'l20', cat: 'looks', t: 'Стиль: 3 правила', min: 2,
+      b: ['Посадка важнее бренда: плечевой шов на месте, длина рукава — по косточку.',
+          'База из 5 вещей работает лучше 30 случайных: белая футболка, тёмные джинсы, рубашка, куртка, кроссовки.',
+          'Один акцент на образ — остальное нейтрально.'] },
+    { id: 'l21', cat: 'habits', t: 'Как не срываться', min: 3,
+      b: ['Действие должно быть меньше, чем мотивация: «2 отжимания» лучше «час в зале».',
+          'Привязывай новое к старому: после кофе — стакан воды; после душа — 5 минут растяжки.',
+          'Один пропуск — случайность, два подряд — новая привычка. Правило: никогда дважды.'] },
+    { id: 'l22', cat: 'habits', t: 'Окружение решает', min: 2,
+      b: ['Среда сильнее силы воли: убери сладкое с видного места, положи кроссовки у двери.',
+          'Люди рядом задают норму: тренировочный партнёр повышает посещаемость на 30–40%.',
+          'Сделай нужное действие самым простым в комнате.'] },
+    { id: 'l23', cat: 'habits', t: 'Измеряй, но не зацикливайся', min: 2,
+      b: ['Трекинг работает, когда данных мало и они честные: 3–4 метрики достаточно.',
+          'Рост числа записей — не прогресс. Прогресс — изменение средних за 2–4 недели.',
+          'Раз в месяц устраивай «разгрузку» от цифр на 3 дня.'] },
+    { id: 'l24', cat: 'habits', t: 'План на плохой день', min: 2,
+      b: ['Заранее реши, что делаешь, когда нет сил: 15-минутная прогулка и 2 подхода приседа.',
+          'Минимум сохраняет цепочку, а цепочка сохраняет личность «я тот, кто делает».',
+          'Плохой день с минимумом лучше идеального плана, который не начался.'] }
+  ];
+
+  const LESSON_CATS = {
+    body: { t: 'Тело', ico: '🏋️' }, sleep: { t: 'Сон', ico: '🌙' }, food: { t: 'Питание', ico: '🥗' },
+    mind: { t: 'Мозг', ico: '🧠' }, looks: { t: 'Внешность', ico: '✨' }, habits: { t: 'Привычки', ico: '🔁' }
+  };
+
+  /* =========================================================
+     v6: данные чек-инов, калькуляторы-логика, sup-данные
+     ========================================================= */
+  const MOODS = [
+    { v: 1, e: '😖', t: 'Плохо' }, { v: 2, e: '😕', t: 'Так себе' },
+    { v: 3, e: '😐', t: 'Нормально' }, { v: 4, e: '🙂', t: 'Хорошо' }, { v: 5, e: '😄', t: 'Отлично' }
+  ];
+
+  const SUP_DATA = {
+    creatine: { n: 'Креатин моногидрат', d: '3–5 г в день, ежедневно, время не важно.', e: 'Сила и объём мышц +5–10% на силовых.', c: 'безопасно' },
+    protein: { n: 'Протеин (сывороточный)', d: '20–40 г, если не добираешь белок из еды.', e: 'Помогает закрыть норму белка 1.6–2.2 г/кг.', c: 'безопасно' },
+    vitd: { n: 'Витамин D3', d: '1000–2000 МЕ в день, лучше с жирной едой.', e: 'Нужен для костей, иммунитета и тестостерона при дефиците.', c: 'безопасно' },
+    omega: { n: 'Омега-3 (EPA/DHA)', d: '1–2 г EPA+DHA в день.', e: 'Поддержка сердца, суставов и восстановления.', c: 'безопасно' },
+    caffeine: { n: 'Кофеин', d: '100–200 мг за 30–45 минут до тренировки.', e: 'Сила, выносливость и фокус. Не позже 8 часов до сна.', c: 'умеренно' },
+    bcaa: { n: 'BCAA', d: 'Не нужны, если белка хватает.', e: 'Практически нет эффекта при норме белка.', c: 'бесполезно' },
+    fatburn: { n: '«Жиросжигатели»', d: 'Не рекомендуются.', e: 'Эффект в пределах погрешности, побочки реальные.', c: 'бесполезно' },
+    anabolic: { n: 'Анаболики/стероиды', d: 'Вне закона без назначения врача.', e: 'Есть эффект, но риски для сердца, печени и гормонов огромные.', c: 'нельзя' }
+  };
+
+  function calc1rm() {
+    const w = Number($('#t1rmW').value) || 0;
+    const r = Number($('#t1rmR').value) || 0;
+    const out = $('#o1rm');
+    if (!out) return;
+    if (!w || !r) { out.innerHTML = '<span class="fs11 c-dim">Введи вес и повторы.</span>'; return; }
+    const one = onerm(w, r);
+    const table = [1, 3, 5, 8, 10, 12].map((x) => `<tr><td>${x} ${plural(x, 'повтор', 'повтора', 'повторов')}</td><td>${Math.round(one / (1 + x / 30))} кг</td></tr>`).join('');
+    out.innerHTML = `<div class="tool__big">${one} кг</div><p class="fs11 c-dim">оценка максимума на 1 повтор</p>
+      <table class="tbl mt12"><thead><tr><th>Повторы</th><th>Рабочий вес</th></tr></thead><tbody>${table}</tbody></table>`;
+  }
+
+  function calcHr() {
+    const a = Number($('#tHrA').value) || 25;
+    const rest = Number($('#tHrR').value) || 60;
+    const out = $('#oHr');
+    if (!out) return;
+    const max = 220 - a;
+    const reserve = max - rest;
+    const zones = [
+      { n: 'Z1 · восстановление', lo: .5, hi: .6 },
+      { n: 'Z2 · жиросжигание', lo: .6, hi: .7 },
+      { n: 'Z3 · аэробная', lo: .7, hi: .8 },
+      { n: 'Z4 · порог', lo: .8, hi: .9 },
+      { n: 'Z5 · максимум', lo: .9, hi: 1 }
+    ];
+    out.innerHTML = `<div class="tool__big">${max} <small>уд/мин max</small></div>
+      <div class="hrzones">${zones.map((z) => `<div class="hrzone"><span>${z.n}</span><b>${Math.round(rest + reserve * z.lo)}–${Math.round(rest + reserve * z.hi)}</b></div>`).join('')}</div>`;
+  }
+
+  function calcPace() {
+    const d = Number($('#tPaceD').value) || 0;
+    const m = Number($('#tPaceM').value) || 0;
+    const s = Number($('#tPaceS').value) || 0;
+    const out = $('#oPace');
+    if (!out) return;
+    if (!d) { out.innerHTML = '<span class="fs11 c-dim">Введи дистанцию.</span>'; return; }
+    const total = m * 60 + s;
+    const perKm = total / d;
+    const mm = Math.floor(perKm / 60), ss = Math.round(perKm % 60);
+    const kmh = (d / total) * 3600;
+    const marathon = perKm * 42.195;
+    const fmt = (x) => Math.floor(x / 3600) + ':' + String(Math.floor((x % 3600) / 60)).padStart(2, '0') + ':' + String(Math.round(x % 60)).padStart(2, '0');
+    out.innerHTML = `<div class="tool__big">${mm}:${String(ss).padStart(2, '0')} <small>/км</small></div>
+      <div class="tool__rows"><span>Скорость</span><b>${kmh.toFixed(1)} км/ч</b>
+      <span>Марафон этим темпом</span><b>${fmt(marathon)}</b>
+      <span>5 км этим темпом</span><b>${fmt(perKm * 5)}</b></div>`;
+  }
+
+  function calcGoal() {
+    const now = Number($('#tGoalNow').value) || (S.weightLog.length ? S.weightLog[S.weightLog.length - 1].w : S.body.weight);
+    const tgt = Number($('#tGoalTgt').value) || 0;
+    const rate = Number($('#tGoalRate').value) || .5;
+    const out = $('#oGoal');
+    if (!out) return;
+    if (!tgt) { out.innerHTML = '<span class="fs11 c-dim">Введи целевой вес.</span>'; return; }
+    const diff = +(tgt - now).toFixed(1);
+    const weeks = Math.abs(diff / rate);
+    const kcal = Math.round((rate * 7700) / 7);
+    const date = new Date(); date.setDate(date.getDate() + Math.round(weeks * 7));
+    out.innerHTML = `<div class="tool__big">${Math.abs(diff).toFixed(1)} <small>кг</small></div>
+      <div class="tool__rows">
+        <span>Направление</span><b>${diff < 0 ? 'дефицит' : diff > 0 ? 'профицит' : 'поддержание'}</b>
+        <span>Срок</span><b>${Math.round(weeks)} ${plural(Math.round(weeks), 'неделя', 'недели', 'недель')}</b>
+        <span>Дата цели</span><b>${date.toLocaleDateString('ru-RU')}</b>
+        <span>Δ калорий</span><b>${diff === 0 ? '0' : (diff < 0 ? '−' : '+') + kcal} ккал/день</b>
+      </div>`;
+  }
+
+  function calcNorm() {
+    const w = Number($('#tW3').value) || S.body.weight;
+    const act = Number($('#tAct3').value) || 2;
+    const out = $('#oNorm');
+    if (!out) return;
+    const water = (w * .035 + (act - 1) * .4).toFixed(1).replace('.', ',');
+    const prot = Math.round(w * (act === 3 ? 2 : act === 2 ? 1.8 : 1.6));
+    out.innerHTML = `<div class="tool__rows">
+      <span>Вода</span><b>${water} л</b>
+      <span>Белок</span><b>${prot} г</b>
+      <span>Клетчатка</span><b>25–35 г</b>
+      <span>Шаги</span><b>${act === 3 ? '12 000' : act === 2 ? '10 000' : '7 000'}+</b></div>`;
+  }
+
+  function runTool(k) {
+    if (k === '1rm') calc1rm();
+    if (k === 'hr') calcHr();
+    if (k === 'pace') calcPace();
+    if (k === 'goal') calcGoal();
+    if (k === 'norm') calcNorm();
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tool]');
+    if (b) runTool(b.dataset.tool);
+  });
+
+  /* =========================================================
+     v6: РЕЦЕПТЫ — рендер
+     ========================================================= */
+  let rcCat = 'all', rcGoal = 'all';
+  function renderRecipes() {
+    const box = $('#rcList');
+    if (!box) return;
+    const list = RECIPES.filter((r) => (rcCat === 'all' || r.cat === rcCat) && (rcGoal === 'all' || r.goal === rcGoal || (rcGoal === 'quick' && r.t <= 15)));
+    box.innerHTML = list.map((r) => {
+      const fav = (S.recipesFav || []).includes(r.id);
+      return `<article class="rc" data-rid="${r.id}">
+        <div class="rc__top">
+          <span class="rc__cat">${({ breakfast: 'завтрак', lunch: 'обед', dinner: 'ужин', snack: 'перекус' })[r.cat]}</span>
+          <button class="rc__fav ${fav ? 'is-on' : ''}" data-fav="${r.id}" aria-label="В избранное">${fav ? '★' : '☆'}</button>
+        </div>
+        <h4>${r.n}</h4>
+        <div class="rc__meta"><span>⏱ ${r.t} мин</span><span>${r.kcal} ккал</span></div>
+        <div class="rc__mac"><i style="width:${Math.min(100, r.p * 1.6)}%"></i><i style="width:${Math.min(100, r.f * 3)}%"></i><i style="width:${Math.min(100, r.c * 1.1)}%"></i></div>
+        <div class="rc__macTx">Б ${r.p} · Ж ${r.f} · У ${r.c}</div>
+        <button class="btn btn--ghost btn--sm w100 mt12" data-ropen="${r.id}">Открыть рецепт</button>
+      </article>`;
+    }).join('') || '<p class="fs12 c-dim">Ничего не найдено — сбрось фильтры.</p>';
+  }
+
+  function openRecipe(id) {
+    const r = RECIPES.find((x) => x.id === id);
+    if (!r) return;
+    showModal(r.n, `
+      <div class="rc__meta mb12"><span>⏱ ${r.t} мин</span><span>${r.kcal} ккал</span><span>Б ${r.p} · Ж ${r.f} · У ${r.c}</span></div>
+      <h5 class="rc__h">Ингредиенты</h5><ul class="rc__ul">${r.ing.map((i) => `<li>${i}</li>`).join('')}</ul>
+      <h5 class="rc__h">Как готовить</h5><ol class="rc__ol">${r.st.map((i) => `<li>${i}</li>`).join('')}</ol>
+      <p class="rc__why">${r.why}</p>`,
+      [{ l: 'В дневник питания', c: 'mint', fn: () => logRecipe(r) }, { l: 'Закрыть' }]);
+  }
+  function logRecipe(r) {
+    const k = keyOf(new Date());
+    S.meals = S.meals || {}; S.meals[k] = S.meals[k] || [];
+    S.meals[k].push({ n: r.n, kcal: r.kcal, prot: r.p });
+    save(); syncAll(); addXP(4, true); toast('«' + r.n + '» записан в дневник · +4 XP');
+  }
+  document.addEventListener('click', (e) => {
+    const fav = e.target.closest('[data-fav]');
+    if (fav) {
+      const id = fav.dataset.fav;
+      S.recipesFav = S.recipesFav || [];
+      const i = S.recipesFav.indexOf(id);
+      if (i > -1) S.recipesFav.splice(i, 1); else S.recipesFav.push(id);
+      save(); renderRecipes(); return;
+    }
+    const op = e.target.closest('[data-ropen]');
+    if (op) { openRecipe(op.dataset.ropen); return; }
+    const seg = e.target.closest('[data-rc]');
+    if (seg) { $$('#rcSeg button').forEach((b) => b.classList.toggle('is-active', b === seg)); rcCat = seg.dataset.rc; renderRecipes(); }
+    const g = e.target.closest('[data-rg]');
+    if (g) { $$('#rcGoal button').forEach((b) => b.classList.toggle('is-active', b === g)); rcGoal = g.dataset.rg; renderRecipes(); }
+  });
+
+  /* =========================================================
+     v6: конструктор блюда
+     ========================================================= */
+  function renderBd() {
+    const items = $('#bdItems'); const sum = $('#bdSum'); const sel = $('#bdFood');
+    if (!items || !sum) return;
+    if (sel && !sel.options.length) {
+      sel.innerHTML = LIB.food.map((f) => `<option value="${f.n}">${f.n} · ${f.k} ккал/100г</option>`).join('');
+    }
+    const bd = S.bd || [];
+    let kcal = 0, p = 0, f = 0, c = 0;
+    bd.forEach((x) => { const k = x.q / 100; kcal += x.kcal * k; p += x.p * k; f += x.f * k; c += x.c * k; });
+    items.innerHTML = bd.length ? bd.map((x, i) => `<div class="bd__it"><span>${x.n}</span><span>${x.q} г</span>
+      <b>${Math.round(x.kcal * x.q / 100)} ккал</b><button data-bddel="${i}" aria-label="Убрать">✕</button></div>`).join('')
+      : '<p class="fs11 c-dim">Пока пусто. Добавь 2–3 продукта.</p>';
+    sum.innerHTML = `<span>${Math.round(kcal)} ккал</span><span>Б ${Math.round(p)} · Ж ${Math.round(f)} · У ${Math.round(c)}</span>`;
+  }
+  const bdAdd = $('#bdAdd');
+  if (bdAdd) bdAdd.addEventListener('click', () => {
+    const name = $('#bdFood').value;
+    const q = clamp(Number($('#bdQty').value) || 100, 1, 2000);
+    const f = LIB.food.find((x) => x.n === name);
+    if (!f) return;
+    S.bd = S.bd || [];
+    S.bd.push({ n: f.n, q, kcal: f.k, p: f.p, f: f.f, c: f.c });
+    save(); renderBd(); toast('Добавлено: ' + f.n + ' ' + q + ' г');
+  });
+  const bdSave = $('#bdSave');
+  if (bdSave) bdSave.addEventListener('click', () => {
+    const bd = S.bd || [];
+    if (!bd.length) { toast('Сначала добавь продукты'); return; }
+    let kcal = 0, p = 0;
+    bd.forEach((x) => { kcal += x.kcal * x.q / 100; p += x.p * x.q / 100; });
+    const k = keyOf(new Date());
+    S.meals[k] = S.meals[k] || [];
+    S.meals[k].push({ n: 'Свой подбор (' + bd.length + ' прод.)', kcal: Math.round(kcal), prot: Math.round(p) });
+    S.bd = [];
+    save(); renderBd(); syncAll(); addXP(4, true);
+    toast('Записано: ' + Math.round(kcal) + ' ккал · +4 XP');
+  });
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-bddel]');
+    if (d) { S.bd.splice(Number(d.dataset.bddel), 1); save(); renderBd(); }
+  });
+
+  /* =========================================================
+     v6: АКАДЕМИЯ — рендер
+     ========================================================= */
+  let lsFilter = 'all';
+  function renderLearn() {
+    const done = S.lessons || [];
+    const total = LESSONS.length;
+    const dEl = $('#learnDone'), tEl = $('#learnTotal'), fEl = $('#learnFill');
+    if (dEl) dEl.textContent = done.length;
+    if (tEl) tEl.textContent = total;
+    if (fEl) fEl.style.width = Math.round((done.length / total) * 100) + '%';
+
+    const cats = $('#learnCat');
+    if (cats) {
+      cats.innerHTML = Object.entries(LESSON_CATS).map(([k, v]) => {
+        const all = LESSONS.filter((l) => l.cat === k);
+        const d = all.filter((l) => done.includes(l.id)).length;
+        return `<div class="card lcat"><span class="lcat__ico">${v.ico}</span>
+          <b>${v.t}</b><small>${d} / ${all.length} уроков</small>
+          <div class="mini__bar mt12"><span style="width:${Math.round(d / all.length * 100)}%"></span></div>
+          <button class="btn btn--ghost btn--sm w100 mt12" data-lcat="${k}">Читать</button></div>`;
+      }).join('');
+    }
+
+    const list = $('#lessonList');
+    if (list) {
+      const arr = LESSONS.filter((l) => lsFilter === 'all' || (lsFilter === 'done' ? done.includes(l.id) : !done.includes(l.id)));
+      list.innerHTML = arr.map((l) => `<button class="lcard ${done.includes(l.id) ? 'is-done' : ''}" data-lid="${l.id}">
+        <span class="lcard__ico">${LESSON_CATS[l.cat].ico}</span>
+        <span class="lcard__tx"><b>${l.t}</b><small>${LESSON_CATS[l.cat].t} · ${l.min} мин</small></span>
+        <span class="lcard__st">${done.includes(l.id) ? '✓' : '→'}</span></button>`).join('') || '<p class="fs12 c-dim">Здесь пока пусто.</p>';
+    }
+  }
+
+  function openLesson(id) {
+    const l = LESSONS.find((x) => x.id === id);
+    if (!l) return;
+    const wasDone = (S.lessons || []).includes(id);
+    showModal(l.t, `<p class="fs11 c-dim mb12">${LESSON_CATS[l.cat].t} · ${l.min} мин чтения</p>
+      ${l.b.map((p) => `<p class="lesson__p">${p}</p>`).join('')}`,
+      [{ l: wasDone ? 'Закрыть' : 'Прочитано (+6 XP)', c: 'mint', fn: () => {
+        if (!wasDone) { S.lessons = S.lessons || []; S.lessons.push(id); save(); addXP(6, true); renderLearn(); toast('Урок закрыт · +6 XP'); }
+      } }, { l: 'Позже' }]);
+  }
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-lid]');
+    if (c) { openLesson(c.dataset.lid); return; }
+    const cat = e.target.closest('[data-lcat]');
+    if (cat) { lsFilter = 'new'; $$('#lsSeg button').forEach((b) => b.classList.toggle('is-active', b.dataset.ls === 'new')); renderLearn();
+      const first = LESSONS.find((l) => l.cat === cat.dataset.lcat && !(S.lessons || []).includes(l.id));
+      if (first) openLesson(first.id); else toast('Все уроки этой категории прочитаны'); }
+    const seg = e.target.closest('[data-ls]');
+    if (seg) { $$('#lsSeg button').forEach((b) => b.classList.toggle('is-active', b === seg)); lsFilter = seg.dataset.ls; renderLearn(); }
+  });
+
+  /* =========================================================
+     v6: ЧЕК-ИН
+     ========================================================= */
+  let ciDraft = { mood: 0, energy: 0, stress: 0, motiv: 0, hunger: 0 };
+
+  function ciPips(el, key, max) {
+    if (!el) return;
+    el.innerHTML = Array.from({ length: max }, (_, i) => `<button class="pip ${ciDraft[key] >= i + 1 ? 'on' : ''}" data-ci="${key}" data-civ="${i + 1}" aria-label="${i + 1}"></button>`).join('');
+  }
+  function renderCheckin() {
+    const k = keyOf(new Date());
+    const saved = (S.checkins || {})[k];
+    if (saved && ciDraft.mood === 0) ciDraft = { mood: saved.mood || 0, energy: saved.energy || 0, stress: saved.stress || 0, motiv: saved.motiv || 0, hunger: saved.hunger || 0 };
+    const mEl = $('#ciMood');
+    if (mEl) mEl.innerHTML = MOODS.map((m) => `<button class="mood ${ciDraft.mood === m.v ? 'is-on' : ''}" data-ci="mood" data-civ="${m.v}">
+      <span>${m.e}</span><small>${m.t}</small></button>`).join('');
+    ciPips($('#ciEnergy'), 'energy', 5);
+    ciPips($('#ciStress'), 'stress', 5);
+    ciPips($('#ciMotiv'), 'motiv', 5);
+    ciPips($('#ciHunger'), 'hunger', 5);
+    const dEl = $('#ciDate');
+    if (dEl) dEl.textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+    const note = $('#ciNote'); if (note && saved && document.activeElement !== note) note.value = saved.note || '';
+
+    /* серия чек-инов */
+    let st = 0;
+    for (let i = 0; i < 400; i++) { if ((S.checkins || {})[keyAgo(i)]) st++; else if (i > 0) break; }
+    const sEl = $('#ciStreak'); if (sEl) sEl.textContent = st;
+
+    /* график настроения/энергии за 7 дней */
+    const ch = $('#ciChart');
+    if (ch) {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const kk = keyAgo(i); const e = (S.checkins || {})[kk];
+        days.push({ l: new Date(kk).toLocaleDateString('ru-RU', { weekday: 'short' }), m: e ? e.mood : 0, en: e ? e.energy : 0 });
+      }
+      ch.innerHTML = days.map((d) => `<div class="ci__bar">
+        <div class="ci__col" title="Настроение ${d.m || '—'}"><span class="ci__m" style="height:${d.m * 20}%"></span><span class="ci__e" style="height:${d.en * 20}%"></span></div>
+        <small>${d.l}</small></div>`).join('') +
+        '<div class="ci__legend"><span><i style="background:var(--accent)"></i>настроение</span><span><i style="background:var(--silver)"></i>энергия</span></div>';
+    }
+
+    /* инсайты */
+    const ib = $('#ciInsightsBody');
+    if (ib) {
+      const all = Object.entries(S.checkins || {});
+      if (all.length < 3) { ib.innerHTML = '<p class="fs12 c-dim">Сделай 3 чек-ина — появятся персональные выводы.</p>'; }
+      else {
+        const avg = (f) => (all.reduce((a, [, v]) => a + (v[f] || 0), 0) / all.length).toFixed(1);
+        const moodAvg = +avg('mood'), enAvg = +avg('energy'), stAvg = +avg('stress'), moAvg = +avg('motiv');
+        const ins = [];
+        if (stAvg >= 3.5) ins.push({ i: '⚠️', t: 'Стресс выше среднего (' + stAvg + '/5)', d: 'Добавь 2 минуты дыхания 4-6 вечером и 20-минутную прогулку без телефона.' });
+        if (moodAvg >= 4) ins.push({ i: '✨', t: 'Настроение стабильно высокое', d: 'Сейчас работает: продолжай текущий режим минимум 3 недели.' });
+        if (enAvg <= 2.5) ins.push({ i: '🔋', t: 'Энергия проседает', d: 'Проверь сон (7.5+) и калории — чаще всего дело в них, а не в мотивации.' });
+        if (moAvg <= 2.5) ins.push({ i: '🎯', t: 'Мотивация низкая', d: 'Замени «сделать много» на «сделать минимум»: 2 подхода и 10 минут прогулки.' });
+        if (!ins.length) ins.push({ i: '📈', t: 'Ровный фон', d: 'Показатели в балансе. Держи режим и добавляй по одной привычке.' });
+        ib.innerHTML = ins.map((x) => `<div class="insight"><span>${x.i}</span><div><b>${x.t}</b><p>${x.d}</p></div></div>`).join('');
+      }
+    }
+
+    const hist = $('#ciHistory');
+    if (hist) {
+      const last = Object.entries(S.checkins || {}).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 7);
+      hist.innerHTML = last.length ? last.map(([k, v]) => `<div class="ci__row">
+        <span>${new Date(k).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' })}</span>
+        <span>${'●'.repeat(v.mood || 0)}${'○'.repeat(5 - (v.mood || 0))}</span>
+        <small>${v.note || 'без заметки'}</small></div>`).join('') : '<p class="fs12 c-dim">Пока нет записей.</p>';
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ci]');
+    if (!b) return;
+    ciDraft[b.dataset.ci] = Number(b.dataset.civ);
+    renderCheckin();
+  });
+  const ciSaveBtn = $('#ciSave');
+  if (ciSaveBtn) ciSaveBtn.addEventListener('click', () => {
+    if (!ciDraft.mood && !ciDraft.energy) { toast('Отметь хотя бы настроение'); return; }
+    const k = keyOf(new Date());
+    const first = !(S.checkins || {})[k];
+    S.checkins = S.checkins || {};
+    S.checkins[k] = { mood: ciDraft.mood, energy: ciDraft.energy, stress: ciDraft.stress, motiv: ciDraft.motiv, hunger: ciDraft.hunger, note: ($('#ciNote').value || '').slice(0, 120) };
+    save(); renderCheckin(); renderAnalytics(); renderDashboard();
+    if (first) { addXP(8, true); toast('Чек-ин сохранён · +8 XP'); } else toast('Чек-ин обновлён');
+  });
+
+  /* =========================================================
+     v6: АНАЛИТИКА
+     ========================================================= */
+  function renderAnalytics() {
+    const grid = $('#statGrid');
+    if (!grid) return;
+    const today = keyOf(new Date());
+    let daysDone = 0, habitSum = 0, trainDays = 0, sleepSum = 0, sleepN = 0, kcalSum = 0, kcalN = 0, mealN = 0;
+    for (let i = 0; i < 30; i++) {
+      const k = keyAgo(i);
+      const h = (S.habits[k] || []).filter((x) => !x.includes(':')).length;
+      habitSum += h;
+      if (h >= 4) daysDone++;
+      if ((S.habits[k] || []).includes('train')) trainDays++;
+      const sl = (S.sleepLog || {})[k]; if (sl) { sleepSum += sl.h; sleepN++; }
+      const meals = (S.meals || {})[k]; if (meals && meals.length) { kcalSum += meals.reduce((a, x) => a + x.kcal, 0); kcalN++; mealN += meals.length; }
+    }
+    const lifts = S.lifts || [];
+    const vol = lifts.reduce((a, l) => a + l.w * l.reps * (l.sets || 1), 0);
+    const cards = [
+      { k: 'Дней в системе', v: Math.floor((Date.now() - new Date(S.startDate || today)) / 86400000) + 1 },
+      { k: 'Привычки за 30 дней', v: Math.round(habitSum / 30) + ' / 6' },
+      { k: 'Тренировок', v: trainDays + ' / 30' },
+      { k: 'Подходов записано', v: lifts.length },
+      { k: 'Объём (кг×повт)', v: vol ? (vol > 1000 ? Math.round(vol / 1000) + ' т' : vol) : 0 },
+      { k: 'Средний сон', v: sleepN ? (sleepSum / sleepN).toFixed(1) + ' ч' : '—' },
+      { k: 'Средние калории', v: kcalN ? Math.round(kcalSum / kcalN) : '—' },
+      { k: 'Приёмов пищи', v: mealN },
+      { k: 'Чек-инов', v: Object.keys(S.checkins || {}).length },
+      { k: 'Уроков пройдено', v: (S.lessons || []).length + ' / ' + LESSONS.length },
+      { k: 'Челленджей', v: Object.values(S.challenges || {}).filter((c) => c.done).length },
+      { k: 'XP', v: S.xp }
+    ];
+    grid.innerHTML = cards.map((c) => `<div class="statcard"><span>${c.k}</span><b>${c.v}</b></div>`).join('');
+    const dk = $('#dockProg');
+    if (dk) dk.textContent = overallScore().score + '%';
+
+    /* матрица привычек 8 недель */
+    const hm = $('#statHabits');
+    if (hm) {
+      let html = '<div class="heatmx__head"><span></span>' + ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => `<span>${d}</span>`).join('') + '</div>';
+      for (let w = 7; w >= 0; w--) {
+        html += '<div class="heatmx__row"><span class="heatmx__wk">' + (w === 0 ? 'эта' : '−' + w) + '</span>';
+        for (let d = 6; d >= 0; d--) {
+          const i = w * 7 + d;
+          const k = keyAgo(i);
+          const n = (S.habits[k] || []).filter((x) => !x.includes(':')).length;
+          const lvl = n === 0 ? '' : n <= 2 ? 'l1' : n <= 4 ? 'l2' : n <= 5 ? 'l3' : 'l4';
+          html += `<span class="heat__cell ${lvl}" title="${k}: ${n}/6"></span>`;
+        }
+        html += '</div>';
+      }
+      hm.innerHTML = html;
+    }
+
+    /* бары тренировок по неделям */
+    const st = $('#statTrain');
+    if (st) {
+      const weeks = [];
+      for (let w = 5; w >= 0; w--) {
+        let n = 0;
+        for (let d = 0; d < 7; d++) if ((S.habits[keyAgo(w * 7 + d)] || []).includes('train')) n++;
+        weeks.push(n);
+      }
+      const max = Math.max(1, ...weeks);
+      st.innerHTML = weeks.map((n, i) => `<div class="barv"><i style="height:${Math.round(n / max * 100)}%"></i><span>${n}</span><small>${i === 5 ? 'эта' : '−' + (5 - i)}</small></div>`).join('');
+    }
+
+    /* калории за 14 дней */
+    const kc = $('#statKcal'); const km = $('#statKcalMeta');
+    if (kc) {
+      const arr = [];
+      for (let i = 13; i >= 0; i--) { const k = keyAgo(i); const m = (S.meals || {})[k] || []; arr.push({ k, v: m.reduce((a, x) => a + x.kcal, 0), goal: calcBody().kcal }); }
+      const max = Math.max(1, calcBody().kcal * 1.2, ...arr.map((a) => a.v));
+      kc.innerHTML = arr.map((a) => `<div class="barv ${a.v ? '' : 'is-empty'}" title="${a.k}: ${Math.round(a.v)} ккал"><i style="height:${Math.round(a.v / max * 100)}%"></i><span>${a.v ? Math.round(a.v) : ''}</span><small>${new Date(a.k).getDate()}</small></div>`).join('') +
+        `<div class="barv__goal" style="bottom:${Math.round(calcBody().kcal / max * 100)}%">цель ${Math.round(calcBody().kcal)}</div>`;
+      if (km) km.textContent = arr.filter((a) => a.v).length + ' из 14 дней заполнено';
+    }
+
+    /* сон за 14 дней */
+    const sl = $('#statSleep'); const sm = $('#statSleepMeta');
+    if (sl) {
+      const arr = [];
+      for (let i = 13; i >= 0; i--) { const k = keyAgo(i); const e = (S.sleepLog || {})[k]; arr.push({ k, v: e ? e.h : 0 }); }
+      const max = Math.max(9, ...arr.map((a) => a.v));
+      sl.innerHTML = arr.map((a) => `<div class="barv ${a.v ? '' : 'is-empty'}" title="${a.k}: ${a.v} ч"><i style="height:${Math.round(a.v / max * 100)}%"></i><span>${a.v || ''}</span><small>${new Date(a.k).getDate()}</small></div>`).join('');
+      if (sm) sm.textContent = arr.filter((a) => a.v).length + ' из 14 ночей';
+    }
+
+    const setPct = (sel, bar, pct, txt) => {
+      const e = $(sel); if (e) e.textContent = txt;
+      const b = $(bar); if (b) b.style.width = clamp(pct, 0, 100) + '%';
+    };
+    setPct('#stPlan', '#stPlanBar', (daysDone / 30) * 100, Math.round((daysDone / 30) * 100) + '%');
+    setPct('#stSleepAvg', '#stSleepBar', sleepN ? (sleepSum / sleepN) / 8 * 100 : 0, sleepN ? (sleepSum / sleepN).toFixed(1) + ' ч' : '—');
+    setPct('#stTrainDays', '#stTrainBar', (trainDays / 30) * 100, trainDays + ' дн');
+  }
+  const printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+  /* =========================================================
+     v6: БЭКАП / ИМПОРТ / ДЕМО
+     ========================================================= */
+  const tExport = $('#tExport');
+  if (tExport) tExport.addEventListener('click', () => {
+    S.lastBackup = new Date().toISOString();
+    save();
+    try {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'apex-evolution-' + todayKey() + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast('Бэкап скачан');
+    } catch (err) { toast('Не удалось скачать бэкап'); }
+    renderBackupInfo();
+  });
+  function renderBackupInfo() {
+    const el = $('#oBackup');
+    if (!el) return;
+    el.innerHTML = S.lastBackup
+      ? '<span class="fs11 c-dim">Последний бэкап: ' + new Date(S.lastBackup).toLocaleString('ru-RU') + '</span>'
+      : '<span class="fs11 c-dim">Последний бэкап: не делался</span>';
+  }
+  const tImportBtn = $('#tImportBtn');
+  if (tImportBtn) tImportBtn.addEventListener('click', () => { const i = $('#tImport'); if (i) i.click(); });
+  const tImport = $('#tImport');
+  if (tImport) tImport.addEventListener('change', () => {
+    const f = tImport.files && tImport.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const obj = JSON.parse(fr.result);
+        if (!obj || typeof obj !== 'object' || !('goals' in obj)) throw new Error('bad');
+        S = Object.assign(clone(DEFAULTS), obj);
+        save(); syncAll(); showTab('home');
+        toast('Бэкап восстановлен: ' + Object.keys(obj).length + ' разделов данных');
+      } catch (e) { toast('Файл не похож на бэкап APEX'); }
+      tImport.value = '';
+    };
+    fr.readAsText(f);
+  });
+  const tDemo = $('#tDemo');
+  if (tDemo) tDemo.addEventListener('click', () => {
+    const today = keyOf(new Date());
+    if (!confirm('Заполнить демо-данными? Текущие записи за последние 30 дней будут перезаписаны.')) return;
+    S.habits = S.habits || {}; S.meals = S.meals || {}; S.water = S.water || {}; S.sleepLog = S.sleepLog || {}; S.checkins = S.checkins || {};
+    const H = HABITS.map((h) => h.id);
+    for (let i = 29; i >= 0; i--) {
+      const k = keyAgo(i);
+      const n = i === 0 ? 4 : 3 + Math.floor(Math.abs(Math.sin(i * 2.7)) * 4);
+      S.habits[k] = H.slice(0, Math.min(6, n));
+      S.water[k] = 1200 + Math.round(Math.abs(Math.cos(i)) * 1600);
+      S.sleepLog[k] = { h: +(6.6 + Math.abs(Math.sin(i * 1.3)) * 2).toFixed(1), q: 3 + (i % 3) };
+      if (i % 2 === 0) S.meals[k] = [
+        { n: 'Омлет с творогом', kcal: 340, prot: 32 },
+        { n: 'Курица с гречкой', kcal: 520, prot: 52 },
+        { n: 'Творог с ягодами', kcal: 190, prot: 24 }
+      ];
+      if (i % 3 === 0) S.checkins[k] = { mood: 3 + (i % 3), energy: 2 + (i % 4), stress: 1 + (i % 4), motiv: 3 + (i % 2), note: i === 0 ? 'демо-запись' : '' };
+    }
+    save(); syncAll(); toast('Демо-данные загружены за 30 дней');
+  });
+
+  /* =========================================================
+     v6: глобальный прогресс, дашборд, инсайты
+     ========================================================= */
+  function overallScore() {
+    let hSum = 0, trainD = 0, mealD = 0, sleepSum = 0, sleepN = 0;
+    for (let i = 0; i < 30; i++) {
+      const k = keyAgo(i);
+      hSum += (S.habits[k] || []).filter((x) => !x.includes(':')).length / 6;
+      if ((S.habits[k] || []).includes('train')) trainD++;
+      if (((S.meals || {})[k] || []).length) mealD++;
+      const sl = (S.sleepLog || {})[k]; if (sl) { sleepSum += Math.min(1, sl.h / 8); sleepN++; }
+    }
+    const habits = hSum / 30;
+    const train = Math.min(1, trainD / 12);
+    const meal = Math.min(1, mealD / 20);
+    const sleep = sleepN ? sleepSum / sleepN : 0;
+    const score = Math.round((habits * .4 + train * .2 + meal * .2 + sleep * .2) * 100);
+    return { score, habits, train, meal, sleep, trainD, mealD, sleepAvg: sleepN ? sleepSum / sleepN * 8 : 0 };
+  }
+
+  function renderGlobalProgress() {
+    const bar = $('#gpFill'), v = $('#gpV');
+    if (!bar) return;
+    const sc = overallScore();
+    bar.style.width = clamp(sc.score, 0, 100) + '%';
+    if (v) v.textContent = sc.score + '%';
+    document.title = sc.score > 0 ? 'APEX//EVOLUTION · ' + sc.score + '%' : 'APEX//EVOLUTION · система развития';
+  }
+
+  function renderDashboard() {
+    const sc = overallScore();
+    const set = (s, v) => { const e = $(s); if (e) e.textContent = v; };
+    set('#dbScore', sc.score);
+    const ring = $('#dbRing');
+    if (ring) ring.style.strokeDashoffset = 289 - (289 * sc.score) / 100;
+
+    const parts = [
+      { k: 'Привычки', v: Math.round(sc.habits * 100), c: 'var(--accent)' },
+      { k: 'Тренировки', v: Math.round(sc.train * 100), c: '#e0364f' },
+      { k: 'Питание', v: Math.round(sc.meal * 100), c: 'var(--silver)' },
+      { k: 'Сон', v: Math.round(sc.sleep * 100), c: '#8f7bd6' }
+    ];
+    const pb = $('#dbParts');
+    if (pb) pb.innerHTML = parts.map((p) => `<div class="dbp"><span>${p.k}</span>
+      <div class="mini__bar"><i style="width:${p.v}%;background:${p.c}"></i></div><b>${p.v}%</b></div>`).join('');
+
+    /* неделя против прошлой */
+    let thisWeek = 0, lastWeek = 0;
+    for (let i = 0; i < 7; i++) thisWeek += (S.habits[keyAgo(i)] || []).filter((x) => !x.includes(':')).length;
+    for (let i = 7; i < 14; i++) lastWeek += (S.habits[keyAgo(i)] || []).filter((x) => !x.includes(':')).length;
+    const diff = thisWeek - lastWeek;
+    const wc = $('#dbWeek');
+    if (wc) wc.innerHTML = `<div class="wk">
+      <div class="wk__it"><span>Эта неделя</span><b>${thisWeek}</b><small>привычек</small></div>
+      <div class="wk__ar ${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '↑' : '↓'} ${Math.abs(diff)}</div>
+      <div class="wk__it"><span>Прошлая</span><b>${lastWeek}</b><small>привычек</small></div></div>
+      <p class="fs11 c-dim mt12">${diff >= 0 ? 'Неделя лучше прошлой — темп держится.' : 'Неделя слабее прошлой. Добавь один маленький шаг сегодня.'}</p>`;
+
+    /* инсайты */
+    const ins = [];
+    const today = keyOf(new Date());
+    const s7 = (() => { let sum = 0, n = 0; for (let i = 0; i < 7; i++) { const e = (S.sleepLog || {})[keyAgo(i)]; if (e) { sum += e.h; n++; } } return n ? sum / n : 0; })();
+    if (s7 && s7 < 7) ins.push({ i: '🌙', t: 'Сон в среднем ' + s7.toFixed(1) + ' ч за неделю', d: 'Ниже 7 ч восстановление падает. Сдвинь отбой на 30 минут — это самый дешёвый апгрейд.' });
+    if (sc.mealD < 10) ins.push({ i: '🥗', t: 'Дневник питания заполнен ' + sc.mealD + ' из 30 дней', d: 'Даже 2 записи в день показывают реальную картину калорий.' });
+    if (sc.trainD < 8) ins.push({ i: '🏋️', t: 'Тренировок: ' + sc.trainD + ' за месяц', d: 'Цель — 12+. Две тренировки в неделю уже дают 80% результата.' });
+    const wl = S.weightLog || [];
+    if (wl.length >= 2) {
+      const d = +(wl[wl.length - 1].w - wl[0].w).toFixed(1);
+      ins.push({ i: '⚖️', t: 'Вес ' + (d > 0 ? '+' : '') + String(d).replace('.', ',') + ' кг за период', d: Math.abs(d) < .5 ? 'Вес стабилен — это нормально при рекомпозиции.' : d < 0 ? 'Снижение идёт. Следи, чтобы сила не падала.' : 'Набор. Держи белок и силовые.' });
+    }
+    if (!ins.length) ins.push({ i: '🚀', t: 'Данных достаточно для роста', d: 'Добавь чек-ин и фото — появится более тонкая аналитика.' });
+    const ib = $('#dbInsights');
+    if (ib) ib.innerHTML = ins.slice(0, 3).map((x) => `<div class="insight"><span>${x.i}</span><div><b>${x.t}</b><p>${x.d}</p></div></div>`).join('');
+  }
+
+  /* =========================================================
+     v6: добавки — чек-лист
+     ========================================================= */
+  function renderSupp() {
+    const box = $('#suppList');
+    if (!box) return;
+    const today = keyOf(new Date());
+    const st = (S.supp || {})[today] || [];
+    box.innerHTML = Object.keys(SUP_DATA).map((k) => {
+      const s = SUP_DATA[k];
+      const on = st.includes(k);
+      const cls = { 'безопасно': 'ok', 'умеренно': 'mid', 'бесполезно': 'no', 'нельзя': 'bad' }[s.c];
+      return `<button class="supp ${on ? 'is-on' : ''}" data-supp="${k}">
+        <span class="supp__chk">${on ? '✓' : ''}</span>
+        <span class="supp__tx"><b>${s.n}</b><small>${s.d}</small></span>
+        <span class="supp__tag supp__tag--${cls}">${s.c}</span></button>`;
+    }).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-supp]');
+    if (!b) return;
+    const k = b.dataset.supp;
+    const today = keyOf(new Date());
+    S.supp = S.supp || {}; S.supp[today] = S.supp[today] || [];
+    const arr = S.supp[today];
+    const i = arr.indexOf(k);
+    if (i > -1) arr.splice(i, 1); else arr.push(k);
+    save(); renderSupp(); toast(SUP_DATA[k].n + (i > -1 ? ' — снято' : ' — принято'));
+  });
+
+  /* =========================================================
+     v6: PWA — установка на телефон, оффлайн
+     ========================================================= */
+  if (false && !document.querySelector('link[rel="manifest"]')) {
+    const manifest = {
+      name: 'APEX//EVOLUTION', short_name: 'APEX', start_url: './', display: 'standalone',
+      background_color: '#0b0a10', theme_color: '#0b0a10', lang: 'ru',
+      icons: [{ src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+    document.head.appendChild(link);
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+
+  /* рецепт дня — детерминированно по дате */
+  function renderRecipeOfDay() {
+    const box = $('#rcDay');
+    if (!box) return;
+    const idx = Number(todayKey().replace(/-/g, '')) % RECIPES.length;
+    const r = RECIPES[idx];
+    const meta = $('#rcDayMeta'); if (meta) meta.textContent = ({ breakfast: 'завтрак', lunch: 'обед', dinner: 'ужин', snack: 'перекус' })[r.cat];
+    box.innerHTML = `<h4 class="rc__dayT">${r.n}</h4>
+      <div class="rc__meta"><span>⏱ ${r.t} мин</span><span>${r.kcal} ккал</span><span>Б ${r.p} · Ж ${r.f} · У ${r.c}</span></div>
+      <p class="fs12 c-dim mt12">${r.why}</p>
+      <div class="db__btns"><button class="btn btn--mint" data-ropen="${r.id}">Открыть рецепт</button>
+      <button class="btn btn--ghost" data-rlog="${r.id}">Записать</button></div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rlog]');
+    if (!b) return;
+    const r = RECIPES.find((x) => x.id === b.dataset.rlog);
+    if (r) logRecipe(r);
+  });
+
+  /* v6: кросс-навигация за 1 клик */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    const [tab, seg] = String(b.dataset.go).split(':');
+    showTab(tab);
+    if (seg) setTimeout(() => { const s = $(seg); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+  });
+
+
+  /* =========================================================
+     v6: мобильный лист «Все разделы»
+     ========================================================= */
+  const MORE_ICONS = {
+    home: '⌂', goals: '◎', body: '▮', train: '⌁', food: '◔', sleep: '☾', looks: '✦', mind: '◇',
+    plan: '▦', library: '▤', challenges: '⚑', progress: '↗', metrics: '⌗', track: '✓',
+    recipes: '⌂', learn: '▭', checkin: '♡', stats: '▥', tools: '⚙'
+  };
+  function renderMoreGrid() {
+    const g = $('#moreGrid');
+    if (!g) return;
+    g.innerHTML = Object.entries(TAB_RU).map(([k, v]) => `<button class="more__it" data-tab="${k}">
+      <span class="more__ico">${MORE_ICONS[k] || '•'}</span><span>${v}</span></button>`).join('');
+  }
+  function openMore(open) {
+    const m = $('#moreSheet');
+    if (!m) return;
+    if (open) renderMoreGrid();
+    m.classList.toggle('is-on', !!open);
+    m.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('is-locked', !!open);
+  }
+  const dockMore = $('#dockMore');
+  if (dockMore) dockMore.addEventListener('click', () => openMore(true));
+  const moreClose = $('#moreClose');
+  if (moreClose) moreClose.addEventListener('click', () => openMore(false));
+  const moreSheet = $('#moreSheet');
+  if (moreSheet) moreSheet.addEventListener('click', (e) => { if (e.target === moreSheet) openMore(false); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.more__it');
+    if (!b) return;
+    openMore(false);
+    showTab(b.dataset.tab);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMore(false); });
+
+  /* подсветка дока: если вкладки нет в доке — активна «Ещё» */
+  const origShowTab2 = showTab;
+  showTab = function (name) {
+    origShowTab2(name);
+    const dockBtns = $$('.dock button');
+    const inDock = dockBtns.some((b) => b.dataset.tab === name);
+    dockBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.tab === name));
+    const more = $('#dockMore');
+    if (more) more.classList.toggle('is-active', !inDock);
+  };
+
+
+  /* =========================================================
+     v6: недельный план действий (динамический) и ревью недели
+     ========================================================= */
+  function weekFocus() {
+    const sc = overallScore();
+    const s = systemScore();
+    const items = [];
+    if (s.habits < 4) items.push({ t: 'Закрой 4 привычки сегодня', d: 'Осталось ' + Math.max(0, 4 - s.habits) + ' — это 15 минут действий.', tab: 'track', cta: 'К трекеру' });
+    if (sc.sleep < .75) items.push({ t: 'Сон: цель 7.5 часа', d: 'Средний сон за 30 дней ниже нормы. Сдвинь отбой на 30 минут.', tab: 'sleep', cta: 'Настроить сон' });
+    if (sc.mealD < 15) items.push({ t: 'Заполняй дневник еды', d: 'Записей за 30 дней: ' + sc.mealD + '. Две записи в день уже дадут картину.', tab: 'food', cta: 'К питанию' });
+    if (sc.trainD < 8) items.push({ t: '2 тренировки на этой неделе', d: 'Сейчас в месяце ' + sc.trainD + '. Начни с 25 минут.', tab: 'train', cta: 'Выбрать тренировку' });
+    if ((S.lessons || []).length < 3) items.push({ t: 'Прочитай урок академии', d: '3 минуты — и ты понимаешь, зачем всё это.', tab: 'learn', cta: 'Открыть академию' });
+    if (!Object.keys(S.checkins || {}).length) items.push({ t: 'Сделай первый чек-ин', d: '60 секунд честности — и система увидит твой реальный фон.', tab: 'checkin', cta: 'Пройти чек-ин' });
+    return items.slice(0, 3);
+  }
+  function renderWeekFocus() {
+    const box = $('#weekFocus');
+    if (!box) return;
+    box.innerHTML = weekFocus().map((x, i) => `<div class="wf">
+      <span class="wf__n">${i + 1}</span>
+      <div class="wf__tx"><b>${x.t}</b><p>${x.d}</p></div>
+      <button class="btn btn--ghost btn--sm" data-go="${x.tab}">${x.cta}</button></div>`).join('') ||
+      '<p class="fs12 c-dim">Всё по плану. Держи режим и добавь новый челлендж.</p>';
+  }
+  function renderWeekReview() {
+    const box = $('#weekReview');
+    if (!box) return;
+    let done = 0, lifts = 0, sleepSum = 0, sleepN = 0, kcal = 0, kcalN = 0, lessons = 0;
+    for (let i = 0; i < 7; i++) {
+      const k = keyAgo(i);
+      done += (S.habits[k] || []).filter((x) => !x.includes(':')).length;
+      lifts += (S.lifts || []).filter((l) => l.k === k).length;
+      const sl = (S.sleepLog || {})[k]; if (sl) { sleepSum += sl.h; sleepN++; }
+      const m = (S.meals || {})[k]; if (m && m.length) { kcal += m.reduce((a, x) => a + x.kcal, 0); kcalN += m.length; }
+    }
+    lessons = (S.lessons || []).length;
+    const score = overallScore().score;
+    box.innerHTML = `<div class="rev"><div class="rev__v">${done}<small>привычек</small></div>
+      <div class="rev__v">${lifts}<small>подходов</small></div>
+      <div class="rev__v">${sleepN ? (sleepSum / sleepN).toFixed(1) : '—'}<small>ч сна</small></div>
+      <div class="rev__v">${kcalN ? Math.round(kcal / kcalN) : '—'}<small>ккал/приём</small></div>
+      <div class="rev__v">${lessons}<small>уроков</small></div>
+      <div class="rev__v rev__v--main">${score}<small>индекс</small></div></div>`;
+  }
+
   const homeTodayCard = $('#homeTodayCard');
   if (homeTodayCard) homeTodayCard.addEventListener('click', () => showTab('plan'));
 
@@ -4978,7 +6276,7 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   if (boot) setTimeout(() => boot.classList.add('is-off'), 520);
 
   /* подсветка карточек за курсором */
-  if (window.matchMedia('(hover:hover)').matches) {
+  if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
     document.addEventListener('pointermove', (e) => {
       const card = e.target.closest('.card,.hero2__stat,.qa,.bn');
       if (!card) return;

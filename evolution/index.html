@@ -550,7 +550,20 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   .rv{opacity:1;transform:none}
 }
 </style>
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <script>
+  /* антимигание: тема и сплэш ставятся до первой отрисовки */
+  (function(){
+    try{
+      var raw = localStorage.getItem('apex_evolution_v1');
+      var st = raw ? JSON.parse(raw) : null;
+      if (st && st.theme === 'light') document.documentElement.classList.add('theme-light-pre');
+      var seen = sessionStorage.getItem('apex_boot_seen');
+      if (seen) document.documentElement.classList.add('booted');
+      else sessionStorage.setItem('apex_boot_seen', '1');
+    }catch(e){}
+  })();
+</script>
+<link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -856,6 +869,11 @@ main{padding:24px 0 90px;position:relative;z-index:1}
         <p class="fs11 c-dim mt12">Каждая клетка — день. Чем светлее, тем больше привычек закрыто.</p>
       </div>
     </div>
+    <div class="card mt16">
+      <div class="card__t"><h3>Что видно по данным</h3><small>корреляции из твоих записей</small></div>
+      <div id="insightEngine"></div>
+    </div>
+
     <div class="split mt16">
       <div class="card">
         <div class="card__t"><h3>Фокус недели</h3><small>автоматически по твоим данным</small></div>
@@ -1314,7 +1332,16 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     </div>
 
     <div class="split mt16">
-      <div class="card">
+          <div class="card nlcard">
+      <div class="card__t"><h3>Записать еду текстом</h3><small>одной строкой</small></div>
+      <div class="nlrow">
+        <input class="input" id="nlFood" placeholder="курица 200 гречка 150" autocomplete="off" />
+        <button class="btn btn--mint" id="nlAdd">Записать</button>
+      </div>
+      <div class="nlprev" id="nlPreview"><span class="fs11 c-dim">Например: «курица 200 гречка 150» или «творог 150 яблоко 1»</span></div>
+    </div>
+
+<div class="card">
         <div class="card__t"><h3>Дневник еды</h3><small id="foodToday">—</small></div>
         <div class="row3" style="align-items:end">
           <div class="field" style="margin:0">
@@ -1847,7 +1874,13 @@ main{padding:24px 0 90px;position:relative;z-index:1}
         </div>
       </div>
     </div>
-  </section>
+  
+    <div class="card mt16">
+      <div class="card__t"><h3>Протоколы</h3><small>сезонные программы 14–30 дней</small></div>
+      <p class="fs12 c-dim mb12">Протокол строже челленджа: конкретное правило каждый день и награда в конце.</p>
+      <div class="protos" id="protoList"></div>
+    </div>
+</section>
 
   <!-- ============================================================
        PROGRESS
@@ -2052,7 +2085,13 @@ main{padding:24px 0 90px;position:relative;z-index:1}
         </div>
       </div>
     </div>
-  </section>
+  
+    <div class="card mt16">
+      <div class="card__t"><h3>Коллекция достижений</h3><small id="badgeCountN">0 / 0</small></div>
+      <div class="pbar"><span id="badgeFill" style="width:0"></span></div>
+      <div class="badgegrid mt16" id="badgeGrid"></div>
+    </div>
+</section>
 
 
   <!-- ================= RECIPES ================= -->
@@ -2506,7 +2545,10 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     goalsSmart: [],
     photoCompare: [null, null],
     theme: 'dark',
-    tomorrow: []
+    tomorrow: [],
+    haptics: true,
+    sound: true,
+    confetti: true
   };
 
   function load() {
@@ -4108,6 +4150,9 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     renderFoodWeek();
     renderSleepRhythm();
     renderWeekPlan7();
+    renderInsightEngine();
+    renderBadgeCollection();
+    renderProtocols();
     applyTheme();
   }
 
@@ -5427,6 +5472,14 @@ main{padding:24px 0 90px;position:relative;z-index:1}
         <button class="switch ${document.body.classList.contains('bigtext') ? 'on' : ''}" data-set="bigtext"></button></div>
       <div class="setrow"><span><b>Управление клавиатурой</b><small>1–6 привычки, Q панель, K поиск</small></span>
         <button class="switch ${a11yKeys ? 'on' : ''}" data-set="keys"></button></div>
+      <div class="setrow"><span><b>Вибрация</b><small>тактильная отдача на телефоне</small></span>
+        <button class="switch ${S.haptics !== false ? 'on' : ''}" data-set="hap"></button></div>
+      <div class="setrow"><span><b>Звук</b><small>тихие сигналы наград</small></span>
+        <button class="switch ${S.sound !== false ? 'on' : ''}" data-set="snd"></button></div>
+      <div class="setrow"><span><b>Конфетти</b><small>празднование уровней</small></span>
+        <button class="switch ${S.confetti !== false ? 'on' : ''}" data-set="cnf"></button></div>
+      <div class="setrow"><span><b>Светлая тема</b><small>для дневного света</small></span>
+        <button class="switch ${S.theme === 'light' ? 'on' : ''}" data-set="theme"></button></div>
       <div class="setrow"><span><b>Яркий уровень</b><small>чуть светлее фон</small></span>
         <button class="switch ${S.lum === 'bright' ? 'on' : ''}" data-set="lum"></button></div>
       <div class="setrow"><span><b>Экспорт данных</b><small>JSON-бэкап</small></span>
@@ -5444,10 +5497,18 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     if (k === 'bigtext') { document.body.classList.toggle('bigtext'); toast(document.body.classList.contains('bigtext') ? 'Крупный текст включён' : 'Обычный текст'); }
     if (k === 'keys') { a11yKeys = !a11yKeys; save(); toast(a11yKeys ? 'Клавиатура отключена' : 'Клавиатура включена'); }
     if (k === 'lum') { S.lum = S.lum === 'bright' ? 'deep' : 'bright'; save(); applyLum(); }
+    if (k === 'theme') { S.theme = S.theme === 'light' ? 'dark' : 'light'; save(); applyTheme(); }
+    if (k === 'hap') { S.haptics = S.haptics === false; save(); if (S.haptics) haptic('done'); }
+    if (k === 'snd') { S.sound = S.sound === false; save(); if (S.sound) beep('done'); }
+    if (k === 'cnf') { S.confetti = S.confetti === false; save(); }
     if (k === 'export') { const ex = $('#exportBtn'); if (ex) ex.click(); }
     if (k === 'onb') { S.onboarded = false; save(); openOnb(true); }
     if (k === 'reset') { const m = $('#modal'); m.classList.remove('is-on'); setTimeout(() => { const r = $('#resetBtn'); if (r) r.click(); }, 120); }
-    if (k !== 'export' && k !== 'onb' && k !== 'reset') openSettings();
+    if (k !== 'export' && k !== 'onb' && k !== 'reset') {
+      /* перерисовываем настройки, чтобы состояние переключателей было актуальным */
+      clearTimeout(window.__setT);
+      window.__setT = setTimeout(() => openSettings(), 30);
+    }
   });
 
 
@@ -6857,6 +6918,7 @@ main{padding:24px 0 90px;position:relative;z-index:1}
   /* =========================================================
      v7: СВЕТЛАЯ ТЕМА
      ========================================================= */
+  if (document.documentElement.classList.contains('theme-light-pre')) document.body.classList.add('theme-light');
   function applyTheme() {
     const light = S.theme === 'light';
     document.body.classList.toggle('theme-light', light);
@@ -7131,12 +7193,393 @@ main{padding:24px 0 90px;position:relative;z-index:1}
     }
   });
 
+
+  /* =========================================================
+     v8: тактильная отдача, звук, конфетти
+     ========================================================= */
+  function canVibrate() { return !!(navigator.vibrate) && S.haptics !== false; }
+  function haptic(kind) {
+    if (!canVibrate()) return;
+    const map = { tap: 8, done: [10, 40, 14], pr: [16, 60, 16, 60, 22], warn: [24, 30, 24], level: [12, 30, 12, 30, 24] };
+    try { navigator.vibrate(map[kind] || 10); } catch (e) {}
+  }
+
+  let ac = null;
+  function beep(type) {
+    if (S.sound === false) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+      const notes = type === 'level' ? [523.25, 659.25, 783.99] : type === 'pr' ? [659.25, 880] : type === 'done' ? [587.33] : [440];
+      notes.forEach((f, i) => {
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0, t + i * .1);
+        g.gain.linearRampToValueAtTime(.07, t + i * .1 + .015);
+        g.gain.exponentialRampToValueAtTime(.0001, t + i * .1 + .22);
+        o.connect(g).connect(ac.destination);
+        o.start(t + i * .1);
+        o.stop(t + i * .1 + .24);
+      });
+    } catch (e) {}
+  }
+
+  function burstConfetti(n) {
+    if (S.confetti === false) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.createElement('div');
+    box.className = 'confetti';
+    const colors = ['#b79cf0', '#e0364f', '#cfd3e0', '#f4f2f8', '#8f7bd6'];
+    const count = n || 26;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('i');
+      p.style.left = (10 + Math.random() * 80) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * .18) + 's';
+      p.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
+      p.style.width = (4 + Math.random() * 5) + 'px';
+      p.style.height = (8 + Math.random() * 8) + 'px';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 1900);
+  }
+
+  /* оборачиваем награды: XP, уровень, рекорд */
+  const baseAddXP = addXP;
+  addXP = function (n, silent) {
+    const before = levelInfo(S.xp).lvl;
+    baseAddXP(n, silent);
+    const after = levelInfo(S.xp).lvl;
+    if (n > 0) { haptic('tap'); if (!silent) beep('tap'); }
+    if (after > before) {
+      haptic('level'); beep('level'); burstConfetti(34);
+      setTimeout(() => toast('Новый уровень: LVL ' + after), 260);
+    }
+  };
+
+
+  /* =========================================================
+     v8: ИНСАЙТ-ДВИЖОК (корреляции из твоих данных)
+     ========================================================= */
+  function corr(a, b) {
+    const n = Math.min(a.length, b.length);
+    if (n < 4) return null;
+    const ma = a.slice(0, n).reduce((x, y) => x + y, 0) / n;
+    const mb = b.slice(0, n).reduce((x, y) => x + y, 0) / n;
+    let num = 0, da = 0, db = 0;
+    for (let i = 0; i < n; i++) {
+      const x = a[i] - ma, y = b[i] - mb;
+      num += x * y; da += x * x; db += y * y;
+    }
+    return da && db ? num / Math.sqrt(da * db) : null;
+  }
+  function insightEngine() {
+    const out = [];
+    const days = [];
+    for (let i = 29; i >= 0; i--) {
+      const k = keyAgo(i);
+      const ch = (S.checkins || {})[k] || {};
+      const sl = (S.sleepLog || {})[k] || {};
+      const meals = (S.meals || {})[k] || [];
+      const h = (S.habits[k] || []).filter((x) => !x.includes(':')).length;
+      days.push({
+        k, mood: ch.mood || 0, energy: ch.energy || 0, stress: ch.stress || 0,
+        sleep: sl.h || 0, kcal: meals.reduce((a, x) => a + x.kcal, 0),
+        prot: meals.reduce((a, x) => a + x.prot, 0), habits: h,
+        train: (S.habits[k] || []).includes('train') ? 1 : 0
+      });
+    }
+    const valid = (f) => days.filter((d) => d[f]);
+    const cSleepMood = corr(valid('sleep').map((d) => d.sleep), valid('sleep').map((d) => d.mood));
+    const cTrainMood = corr(days.map((d) => d.train), days.map((d) => d.mood));
+    const cProtEnergy = corr(valid('prot').map((d) => d.prot), valid('prot').map((d) => d.energy));
+    const cHabitsMood = corr(days.map((d) => d.habits), days.map((d) => d.mood));
+
+    const push = (v, icon, title, text, tone) => { if (v !== null && Math.abs(v) >= 0.28) out.push({ v: Math.abs(v), icon, title, text, tone }); };
+
+    const fx = (v) => (v === null || isNaN(v) ? 0 : v);
+    push(cSleepMood, '🌙', 'Сон связан с настроением',
+      'Дни после ' + (fx(cSleepMood) > 0 ? 'хорошего' : 'плохого') + ' сна дают настроение ' + (fx(cSleepMood) > 0 ? 'выше' : 'ниже') + ' (r = ' + fx(cSleepMood).toFixed(2) + '). Приоритет — отбой.', fx(cSleepMood) > 0 ? 'up' : 'down');
+    push(cTrainMood, '🏋️', 'Тренировка и состояние',
+      'В дни тренировок настроение ' + (fx(cTrainMood) > 0 ? 'выше' : 'ниже') + ' на ' + Math.abs(Math.round(fx(cTrainMood) * 14) / 10) + ' балла в среднем.', fx(cTrainMood) > 0 ? 'up' : 'down');
+    push(cProtEnergy, '🥩', 'Белок и энергия',
+      'Больше белка — ' + (fx(cProtEnergy) > 0 ? 'больше' : 'меньше') + ' энергии в течение дня (r = ' + fx(cProtEnergy).toFixed(2) + ').', fx(cProtEnergy) > 0 ? 'up' : 'down');
+    push(cHabitsMood, '✅', 'Привычки и настроение',
+      'Чем больше привычек закрыто, тем ' + (fx(cHabitsMood) > 0 ? 'лучше' : 'хуже') + ' самочувствие (r = ' + fx(cHabitsMood).toFixed(2) + ').', fx(cHabitsMood) > 0 ? 'up' : 'down');
+
+    /* средние и экстремумы */
+    const wl = S.weightLog || [];
+    if (wl.length >= 2) {
+      const d = +(wl[wl.length - 1].w - wl[0].w).toFixed(1);
+      out.push({ v: 1, icon: '⚖️', title: 'Вес: ' + (d > 0 ? '+' : '') + d + ' кг', text: 'За ' + wl.length + ' замеров. Смотри на тренд, а не на колебания в 1–2 кг.', tone: d <= 0 ? 'up' : 'down' });
+    }
+    const avgSleep = valid('sleep').length ? (valid('sleep').reduce((a, d) => a + d.sleep, 0) / valid('sleep').length) : 0;
+    if (avgSleep) out.push({ v: 1, icon: '😴', title: 'Средний сон ' + avgSleep.toFixed(1) + ' ч', text: avgSleep >= 7.5 ? 'Норма соблюдается — восстановление в порядке.' : 'Ниже 7.5 ч. Самый дешёвый апгрейд: сдвинуть отбой на 30 минут.', tone: avgSleep >= 7.5 ? 'up' : 'down' });
+    const bestDay = days.filter((d) => d.habits > 0).sort((a, b) => b.habits - a.habits)[0];
+    if (bestDay) out.push({ v: 1, icon: '🏆', title: 'Лучший день: ' + new Date(bestDay.k).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }), text: 'Закрыто ' + bestDay.habits + ' привычек из 6. Посмотри, что сработало — и повтори.', tone: 'up' });
+    const worstHabit = HABITS.map((h) => ({
+      h, n: days.filter((d) => (S.habits[d.k] || []).includes(h.id)).length
+    })).sort((a, b) => a.n - b.n)[0];
+    if (worstHabit) out.push({ v: 1, icon: '🎯', title: 'Слабое звено: ' + worstHabit.h.t, text: 'Закрыто ' + worstHabit.n + ' раз за 30 дней. Сделай её минимальной версией на этой неделе.', tone: 'down' });
+    return out.sort((a, b) => b.v - a.v).slice(0, 6);
+  }
+  function renderInsightEngine() {
+    const box = $('#insightEngine');
+    if (!box) return;
+    const list = insightEngine();
+    const filled = Object.keys(S.checkins || {}).length;
+    box.innerHTML = (filled < 4 ? '<div class="ie__hint">Чтобы увидеть корреляции, отметь 4+ чек-ина. Пока — общие выводы по данным.</div>' : '') +
+      list.map((x) => `<div class="ie ie--${x.tone}">
+        <span class="ie__ico">${x.icon}</span>
+        <div><b>${x.title}</b><p>${x.text}</p></div></div>`).join('');
+  }
+
+
+  /* =========================================================
+     v8: ДОСТИЖЕНИЯ КАК КОЛЛЕКЦИЯ
+     ========================================================= */
+  function renderBadgeCollection() {
+    const box = $('#badgeGrid');
+    if (!box) return;
+    const list = achievements();
+    const doneN = list.filter((a) => a.v >= a.max).length;
+    const cnt = $('#badgeCountN'); if (cnt) cnt.textContent = doneN + ' / ' + list.length;
+    const fill = $('#badgeFill'); if (fill) fill.style.width = Math.round((doneN / list.length) * 100) + '%';
+    box.innerHTML = list.map((a) => {
+      const on = a.v >= a.max;
+      const pct = Math.round(clamp((a.v / a.max) * 100, 0, 100));
+      return `<div class="bcard ${on ? 'is-on' : ''}" title="${a.d}">
+        <span class="bcard__ico">${on ? a.i : '·'}</span>
+        <b>${a.t}</b>
+        <small>${on ? 'получено' : a.v + ' / ' + a.max}</small>
+        ${on ? '<i class="bcard__sh"></i>' : `<div class="bcard__bar"><span style="width:${pct}%"></span></div>`}
+      </div>`;
+    }).join('');
+  }
+
+
+  /* =========================================================
+     v8: ПРОТОКОЛЫ (сезонные челленджи 30 дней)
+     ========================================================= */
+  const PROTOCOLS = [
+    { id: 'p_sleep', n: 'Протокол сна', days: 30, ico: '🌙', d: 'Отбой в одно время ±30 минут. Сон 7.5+ ч.', rule: 'sleep', need: 7.5, xp: 120 },
+    { id: 'p_nosugar', n: 'Без сахара', days: 21, ico: '🍬', d: 'Никаких добавленных сахаров и сладких напитков.', rule: 'manual', xp: 90 },
+    { id: 'p_water', n: 'Гидратация', days: 21, ico: '💧', d: 'Норма воды каждый день (из калькулятора).', rule: 'water', xp: 80 },
+    { id: 'p_steps', n: '10 000 шагов', days: 30, ico: '👟', d: '10 тысяч шагов или 30 минут кардио.', rule: 'steps', xp: 100 },
+    { id: 'p_prot', n: 'Белковый минимум', days: 21, ico: '🥩', d: 'Белок из калькулятора каждый день.', rule: 'prot', xp: 90 },
+    { id: 'p_train12', n: '12 тренировок', days: 30, ico: '🏋️', d: 'Двенадцать силовых за месяц.', rule: 'train', need: 12, xp: 140 },
+    { id: 'p_morning', n: 'Ранний подъём', days: 21, ico: '🌅', d: 'Вставать в одно время и 10 минут света.', rule: 'manual', xp: 70 },
+    { id: 'p_nophone', n: 'Без телефона утром', days: 14, ico: '📵', d: 'Первый час без экрана. Голова работает яснее.', rule: 'manual', xp: 60 },
+    { id: 'p_stretch', n: 'Мобильность', days: 21, ico: '🧘', d: '8 минут растяжки и суставной гимнастики.', rule: 'manual', xp: 70 },
+    { id: 'p_deep', n: 'Глубокая работа', days: 30, ico: '🧠', d: 'Один блок 90 минут без уведомлений.', rule: 'manual', xp: 110 }
+  ];
+  function protoState(id) {
+    S.protocols = S.protocols || {};
+    return S.protocols[id];
+  }
+  function protoAuto(st, rule, need) {
+    const k = keyOf(new Date());
+    if (rule === 'sleep') { const e = (S.sleepLog || {})[k]; return e ? e.h >= (need || 7.5) : false; }
+    if (rule === 'water') { const r = calcBody(); return todayWater() >= r.water * 1000 * .9; }
+    if (rule === 'steps') { return (S.habits[k] || []).includes('steps'); }
+    if (rule === 'prot') { const r = calcBody(); const m = (S.meals || {})[k] || []; return m.reduce((a, x) => a + x.prot, 0) >= r.protG * .85; }
+    return null;
+  }
+  function renderProtocols() {
+    const box = $('#protoList');
+    if (!box) return;
+    S.protocols = S.protocols || {};
+    box.innerHTML = PROTOCOLS.map((p) => {
+      const st = S.protocols[p.id];
+      const done = st ? st.days.length : 0;
+      const pct = Math.round((done / p.days) * 100);
+      const auto = protoAuto(st || { days: [] }, p.rule, p.need);
+      const todayDone = st && st.days.includes(keyOf(new Date()));
+      return `<article class="proto ${st ? 'is-on' : ''} ${st && st.done ? 'is-finished' : ''}">
+        <div class="proto__top"><span class="proto__ico">${p.ico}</span>
+          <div><b>${p.n}</b><small>${p.d}</small></div>
+          <span class="proto__n">${done}/${p.days}</span></div>
+        <div class="mini__bar"><i style="width:${pct}%"></i></div>
+        ${st ? (st.done ? `<button class="btn btn--ghost btn--sm w100 mt12" data-protofinish="${p.id}">Завершено · +${p.xp} XP</button>`
+          : `<button class="btn ${todayDone ? 'btn--ghost' : 'btn--mint'} btn--sm w100 mt12" data-protoday="${p.id}">${todayDone ? 'Сегодня закрыто ✓' : (auto === true ? 'Отметить (данные готовы)' : 'Отметить день')}</button>`)
+          : `<button class="btn btn--mint btn--sm w100 mt12" data-protostart="${p.id}">Запустить протокол</button>`}
+      </article>`;
+    }).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const sB = e.target.closest('[data-protostart]');
+    if (sB) {
+      const id = sB.dataset.protostart;
+      S.protocols = S.protocols || {};
+      S.protocols[id] = { start: keyOf(new Date()), days: [], done: false };
+      save(); renderProtocols(); addXP(5, true); toast('Протокол запущен · +5 XP'); return;
+    }
+    const dB = e.target.closest('[data-protoday]');
+    if (dB) {
+      const id = dB.dataset.protoday;
+      const st = S.protocols[id];
+      const proto = PROTOCOLS.find((p) => p.id === id);
+      const k = keyOf(new Date());
+      if (st.days.includes(k)) { st.days = st.days.filter((x) => x !== k); }
+      else {
+        st.days.push(k); addXP(4, true); haptic('done');
+        if (st.days.length >= proto.days) { st.done = true; burstConfetti(30); beep('pr'); }
+      }
+      save(); renderProtocols(); return;
+    }
+    const fB = e.target.closest('[data-protofinish]');
+    if (fB) {
+      const st = S.protocols[fB.dataset.protofinish];
+      const proto = PROTOCOLS.find((p) => p.id === fB.dataset.protofinish);
+      if (st.done && !st.claimed) { st.claimed = true; addXP(proto.xp, true); burstConfetti(40); toast('Награда протокола: +' + proto.xp + ' XP'); }
+      save(); renderProtocols();
+    }
+  });
+
+
+  /* =========================================================
+     v8: NLP-парсер еды («курица 200 гречка 100»)
+     ========================================================= */
+  const FOOD_SYN = {
+    'яйцо': 'яйцо', 'яйца': 'яйцо', 'яиц': 'яйцо', 'омлет': 'яйцо',
+    'куриц': 'курин', 'грудк': 'курин', 'куриное': 'курин', 'куриная': 'курин',
+    'греч': 'греч', 'рис': 'рис', 'овсян': 'овсян', 'овсянка': 'овсян', 'хлопья': 'овсян',
+    'творог': 'творог', 'йогурт': 'йогурт', 'кефир': 'кефир', 'молок': 'молок',
+    'банан': 'банан', 'яблок': 'яблок', 'ягод': 'ягод', 'черник': 'ягод',
+    'хлеб': 'хлеб', 'тост': 'хлеб', 'ломтик': 'хлеб',
+    'лосос': 'лосос', 'рыб': 'рыб', 'тунц': 'тунец', 'кревет': 'кревет',
+    'говяд': 'говяд', 'стейк': 'говяд', 'мяс': 'говяд',
+    'индейк': 'индейк', 'фарш': 'фарш',
+    'сыр': 'сыр', 'фет': 'фет', 'пармезан': 'пармезан',
+    'орех': 'орех', 'миндал': 'орех', 'авокадо': 'авокадо', 'масл': 'масл',
+    'картоф': 'картоф', 'овощ': 'овощ', 'салат': 'салат', 'помидор': 'помидор',
+    'огур': 'огур', 'брокколи': 'брокколи', 'фасол': 'фасол', 'чечев': 'чечев',
+    'паст': 'паст', 'макарон': 'паст', 'киноа': 'киноа', 'батат': 'батат',
+    'протеин': 'протеин', 'хумус': 'хумус', 'шоколад': 'шоколад'
+  };
+  const PORTION = { яйц: 55, банан: 120, яблок: 180, тост: 35, ломтик: 35, хлеб: 35, авокадо: 70, порц: 150, стакан: 200 };
+  function findFood(word) {
+    if (!word) return null;
+    const w = word.toLowerCase().trim();
+    const key = Object.keys(FOOD_SYN).find((k) => w.split(/\s+/).some((p) => p.startsWith(k)) || w.includes(k));
+    const needle = key ? FOOD_SYN[key] : w.slice(0, Math.max(3, Math.min(5, w.length)));
+    let best = null, bestScore = 0;
+    LIB.food.forEach((f) => {
+      const name = f.n.toLowerCase();
+      const words = name.split(/[ ,()]+/);
+      let score = 0;
+      if (words.some((x) => x === needle)) score = 4;
+      else if (words.some((x) => x.startsWith(needle) && needle.length >= 3)) score = 3;
+      else if (name.startsWith(needle)) score = 2;
+      if (score > bestScore || (score === bestScore && score > 0 && best && f.n.length < best.n.length)) { best = f; bestScore = score; }
+    });
+    return bestScore ? best : null;
+  }
+  function parseFood(text) {
+    const src = (text || '').toLowerCase().replace(/[.,;]/g, ' ').trim();
+    if (!src) return [];
+    const tokens = src.split(/\s+/).filter(Boolean);
+    const stop = ['и', 'с', 'на', 'гр', 'г', 'кг', 'плюс', 'еще', 'ещё', 'порция', 'штук', 'шт', 'ложка', 'ложки', 'стакан'];
+    const entries = [];
+    let pendingNum = null;
+
+    const autoQty = (word, hit) => {
+      const unit = Object.keys(PORTION).find((k) => word.startsWith(k) || word.includes(k));
+      return { q: unit ? PORTION[unit] : 100, unit: !!unit };
+    };
+
+    tokens.forEach((raw) => {
+      const tok = raw.replace(/^[-+]+/, '');
+      const num = parseFloat(tok.replace(',', '.'));
+      const isNum = !isNaN(num) && /^\d+(\.\d+)?$/.test(tok);
+      if (isNum) {
+        const last = entries[entries.length - 1];
+        if (last && last.auto) {
+          last.q = last.unit && num <= 10 ? num * last.q : (num <= 12 ? num * 100 : num);
+          last.auto = false;
+        } else if (last && last.q === 100 && num > 12) {
+          last.q = num; last.auto = false;
+        } else pendingNum = num;
+        return;
+      }
+      if (stop.includes(tok)) return;
+      const hit = findFood(tok);
+      if (hit) {
+        const a = autoQty(tok, hit);
+        let q = a.q;
+        let auto = true;
+        if (pendingNum != null) {
+          q = a.unit && pendingNum <= 10 ? pendingNum * a.q : (pendingNum <= 12 ? pendingNum * 100 : pendingNum);
+          auto = false; pendingNum = null;
+        }
+        entries.push({ f: hit, q, unit: a.unit, auto });
+      } else if (entries.length) {
+        /* слово-уточнение («куриная» + «грудка») — пытаемся уточнить предыдущий продукт */
+        const prev = entries[entries.length - 1];
+        const combo = findFood(tok + ' ' + prev.f.n);
+        if (combo && combo.n !== prev.f.n) prev.f = combo;
+      }
+    });
+
+    const merged = [];
+    entries.forEach((x) => {
+      const same = merged.find((y) => y.f.n === x.f.n);
+      if (!same) { merged.push({ f: x.f, q: clamp(Math.round(x.q), 5, 1500), auto: x.auto }); return; }
+      /* одно и то же блюдо дважды: не суммируем, если один вес был «по умолчанию» */
+      if (x.auto && !same.auto) { /* оставляем явный вес */ }
+      else if (!x.auto && same.auto) { same.q = clamp(Math.round(x.q), 5, 1500); same.auto = false; }
+      else if (x.auto && same.auto) { /* оба дефолтные — оставляем один */ }
+      else { same.q = clamp(same.q + Math.round(x.q), 5, 1500); }
+    });
+    return merged.map((x) => ({ f: x.f, q: x.q }));
+  }
+
+  const nlInput = $('#nlFood');
+  if (nlInput) {
+    nlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runNlFood(); } });
+    nlInput.addEventListener('input', () => {
+      const prev = $('#nlPreview');
+      if (!prev) return;
+      const items = parseFood(nlInput.value);
+      if (!items.length) { prev.innerHTML = '<span class="fs11 c-dim">Например: «курица 200 гречка 150» или «творог 150 яблоко 1»</span>'; return; }
+      const kcal = items.reduce((a, x) => a + x.f.k * x.q / 100, 0);
+      const prot = items.reduce((a, x) => a + x.f.p * x.q / 100, 0);
+      prev.innerHTML = items.map((x) => `<span class="nl__chip">${x.f.n} ${x.q} г</span>`).join('') +
+        `<span class="nl__sum">${Math.round(kcal)} ккал · Б ${Math.round(prot)}</span>`;
+    });
+  }
+  function runNlFood() {
+    const inp = $('#nlFood');
+    if (!inp) return;
+    const items = parseFood(inp.value);
+    if (!items.length) { toast('Не распознал продукты — попробуй «курица 200»'); return; }
+    const k = keyOf(new Date());
+    S.meals[k] = S.meals[k] || [];
+    items.forEach((x) => S.meals[k].push({ n: x.f.n + ' ' + x.q + ' г', kcal: Math.round(x.f.k * x.q / 100), prot: Math.round(x.f.p * x.q / 100) }));
+    const kcal = items.reduce((a, x) => a + x.f.k * x.q / 100, 0);
+    save(); syncAll(); addXP(3 + items.length, true); haptic('done');
+    inp.value = '';
+    const prev = $('#nlPreview'); if (prev) prev.innerHTML = '<span class="fs11 c-dim">Записано. Добавь ещё или открой дневник ниже.</span>';
+    toast('Записано: ' + Math.round(kcal) + ' ккал · ' + items.length + ' ' + plural(items.length, 'продукт', 'продукта', 'продуктов'));
+  }
+  const nlAdd = $('#nlAdd');
+  if (nlAdd) nlAdd.addEventListener('click', runNlFood);
+
   const homeTodayCard = $('#homeTodayCard');
   if (homeTodayCard) homeTodayCard.addEventListener('click', () => showTab('plan'));
 
   /* boot-экран */
   const boot = $('#boot');
-  if (boot) setTimeout(() => boot.classList.add('is-off'), 520);
+  if (boot) {
+    setTimeout(() => boot.classList.add('is-off'), 420);
+    boot.addEventListener('click', () => boot.classList.add('is-off'));
+    /* страховка: если что-то пошло не так — снимаем принудительно */
+    setTimeout(() => { if (boot.isConnected) boot.classList.add('is-off'); }, 2200);
+  }
 
   /* подсветка карточек за курсором */
   if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {

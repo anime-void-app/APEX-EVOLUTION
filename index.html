@@ -3,29 +3,729 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>APEX//EVOLUTION — загрузка системы</title>
-<link rel="canonical" href="evolution/" />
-<meta http-equiv="refresh" content="0; url=evolution/" />
-<style>
-  html,body{height:100%;margin:0;background:#05060a;color:#eef1f6;
-    font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-    display:grid;place-items:center;text-align:center}
-  a{color:#64ff9a;text-decoration:none;border-bottom:1px solid rgba(100,255,154,.4)}
-  .m{display:grid;gap:10px;padding:24px;justify-items:center}
-  .d{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-    border:1px solid rgba(100,255,154,.35);background:rgba(100,255,154,.1);color:#64ff9a;
-    font-weight:700;font-size:15px}
-  small{color:#5b6478;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
-  p{margin:0;font-size:13px;color:#8b93a7}
-</style>
+<title>APEX EVOLUTION — система развития тела, разума и дисциплины</title>
+<meta name="description" content="APEX EVOLUTION — 90-дневная система личного развития: ежедневные действия, трекер прогресса и обратная связь. Не курсы. Операционная система для тела, разума и дисциплины." />
+<meta name="theme-color" content="#06060a" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="APEX EVOLUTION — перестань читать о росте. Начни эволюцию." />
+<meta property="og:description" content="90-дневная система развития: тело, разум, дисциплина, среда. Трекер, диагностика и ежедневный цикл." />
+<meta property="og:image" content="assets/img/hero.jpg" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0e'/%3E%3Cpath d='M16 6 26 25H6L16 6Z' fill='none' stroke='%23c8ff3d' stroke-width='2'/%3E%3Cpath d='M16 14 21 24h-10l5-10Z' fill='%23c8ff3d'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <div class="m">
-    <div class="d">▲</div>
-    <div>Загружаем <b>APEX//EVOLUTION</b></div>
-    <small>переход в систему</small>
-    <p><a href="evolution/">Открыть, если не перешло автоматически →</a></p>
+
+<!-- Прелоадер -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__mark" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4 60 56H4L32 4Z" stroke="url(#pg)" stroke-width="2" />
+      <path d="M32 26 44 52H20L32 26Z" fill="#c8ff3d" opacity=".9" />
+      <defs><linearGradient id="pg" x1="4" y1="4" x2="60" y2="56">
+        <stop stop-color="#c8ff3d" /><stop offset="1" stop-color="#7c5cff" />
+      </linearGradient></defs>
+    </svg>
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__label">ИНИЦИАЛИЗАЦИЯ СИСТЕМЫ</div>
   </div>
-  <script>location.replace('evolution/' + location.search + location.hash);</script>
+</div>
+
+<a class="skip-link" href="#main">К содержанию</a>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Хедер -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top" aria-label="APEX EVOLUTION — на главную">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3 29 27H3L16 3Z" stroke="currentColor" stroke-width="1.6" />
+          <path d="M16 15 22 26H10l6-11Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="logo__text">APEX<span>EVOLUTION</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#system" class="nav__link">Система</a>
+      <a href="#program" class="nav__link">Программа</a>
+      <a href="#results" class="nav__link">Результаты</a>
+      <a href="#pricing" class="nav__link">Тарифы</a>
+      <a href="#faq" class="nav__link">FAQ</a>
+      <a href="#diagnostic" class="btn btn--primary btn--sm nav__cta" data-quiz-jump>Диагностика</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="#diagnostic" class="btn btn--ghost btn--sm header__cta" data-quiz-jump>Пройти диагностику</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 720px)" srcset="assets/img/hero-sm.jpg" />
+        <img src="assets/img/hero.jpg" alt="" class="hero__img" width="1408" height="768" fetchpriority="high" />
+      </picture>
+      <div class="hero__veil"></div>
+      <div class="hero__grid"></div>
+      <div class="orb orb--lime"></div>
+      <div class="orb orb--violet"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <div class="eyebrow reveal" data-reveal>
+          <span class="eyebrow__dot"></span>
+          90-дневная система эволюции · набор открыт
+        </div>
+
+        <h1 class="hero__title reveal" data-reveal>
+          Перестань читать о&nbsp;росте.<br />
+          <span class="grad">Начни эволюцию.</span>
+        </h1>
+
+        <p class="hero__lead reveal" data-reveal>
+          APEX EVOLUTION — это не курсы. Это операционная система для тела, разума
+          и&nbsp;дисциплины: ежедневные действия, трекер прогресса и&nbsp;обратная связь,
+          которая не даёт слиться на&nbsp;12-й день.
+        </p>
+
+        <div class="hero__cta reveal" data-reveal>
+          <a href="#diagnostic" class="btn btn--primary btn--lg" data-quiz-jump>
+            Пройти диагностику
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#program" class="btn btn--outline btn--lg">Смотреть программу</a>
+        </div>
+
+        <div class="hero__proof reveal" data-reveal>
+          <div class="avatars" aria-hidden="true">
+            <span>А</span><span>М</span><span>Д</span><span>К</span>
+          </div>
+          <p><strong>12 400+</strong> участников уже внутри<br />
+          <span class="muted">Средний результат: +41% к&nbsp;продуктивности за&nbsp;90&nbsp;дней</span></p>
+        </div>
+      </div>
+
+      <!-- Интерактивная карточка-дашборд -->
+      <div class="hero__panel reveal" data-reveal data-tilt>
+        <div class="panel__glow" aria-hidden="true"></div>
+        <div class="dash">
+          <div class="dash__head">
+            <div>
+              <div class="dash__label">Твой прогресс</div>
+              <div class="dash__day">День <span id="dashDay">27</span> <span class="muted">/ 90</span></div>
+            </div>
+            <div class="dash__streak" title="Текущая серия">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2c.6 3.6-1.2 5-2.4 6.6C9.3 10.3 8.5 11.9 9.7 14c-1.3-.3-2-1.4-2.2-2.4C6.2 13 5 15 5 17a7 7 0 0 0 14 0c0-5-3.4-8.2-6-15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span id="streakValue">12</span> дней
+            </div>
+          </div>
+
+          <div class="dash__ring-row">
+            <div class="ring" id="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring__track" cx="60" cy="60" r="52" />
+                <circle class="ring__bar" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="ring__value"><span id="ringValue">0</span><small>%</small></div>
+            </div>
+            <div class="dash__metrics">
+              <div class="metric"><span class="metric__k">Фокус</span><span class="metric__v">8.4<small>/10</small></span></div>
+              <div class="metric"><span class="metric__k">Энергия</span><span class="metric__v">7.9<small>/10</small></span></div>
+              <div class="metric"><span class="metric__k">Сон</span><span class="metric__v">7.2<small>ч</small></span></div>
+            </div>
+          </div>
+
+          <div class="dash__tasks">
+            <div class="dash__tasks-head">
+              <span>Сегодня · 3 из 5</span>
+              <span class="pill pill--live">LIVE</span>
+            </div>
+            <ul class="tasklist" id="taskList">
+              <li class="task is-done">
+                <button class="task__check" aria-pressed="true" aria-label="Тренировка 45 минут"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="task__text">Тренировка · 45 мин</span>
+                <span class="task__tag">ТЕЛО</span>
+              </li>
+              <li class="task is-done">
+                <button class="task__check" aria-pressed="true" aria-label="Глубокая работа 2 часа"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="task__text">Глубокая работа · 2 ч</span>
+                <span class="task__tag">РАЗУМ</span>
+              </li>
+              <li class="task is-done">
+                <button class="task__check" aria-pressed="true" aria-label="Дневник вечером"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="task__text">Дневник · 10 мин</span>
+                <span class="task__tag">РЕФЛЕКСИЯ</span>
+              </li>
+              <li class="task">
+                <button class="task__check" aria-pressed="false" aria-label="Мобильный детокс до 12:00"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="task__text">Мобильный детокс до 12:00</span>
+                <span class="task__tag">СРЕДА</span>
+              </li>
+              <li class="task">
+                <button class="task__check" aria-pressed="false" aria-label="Холодный душ"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="task__text">Холодный душ · 2 мин</span>
+                <span class="task__tag">ВОЛЯ</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dash__foot">
+            <span class="muted">Нажми на задачу — попробуй систему</span>
+            <span class="dash__xp">+<span id="xpValue">480</span> XP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ДИСЦИПЛИНА</span><i></i><span>ЯСНОСТЬ</span><i></i><span>ЭНЕРГИЯ</span><i></i><span>ФОКУС</span><i></i><span>СИСТЕМА</span><i></i><span>РЕЗУЛЬТАТ</span><i></i>
+        <span>ДИСЦИПЛИНА</span><i></i><span>ЯСНОСТЬ</span><i></i><span>ЭНЕРГИЯ</span><i></i><span>ФОКУС</span><i></i><span>СИСТЕМА</span><i></i><span>РЕЗУЛЬТАТ</span><i></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОБЛЕМА -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Почему не работает</div>
+        <h2 class="section__title reveal" data-reveal>Мотивация — это <span class="strike">топливо</span><br />а тебе нужен двигатель</h2>
+        <p class="section__lead reveal" data-reveal>
+          Ты уже читал книги, смотрел ролики и&nbsp;сохранял подборки. Проблема не в&nbsp;знаниях.
+          Проблема в&nbsp;отсутствии системы, которая держит тебя, когда желание исчезает.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card reveal" data-reveal data-delay="0">
+          <div class="card__num">01</div>
+          <h3>Старт на эмоциях</h3>
+          <p>Первые 5 дней ты — машина. На 12-й день реальность возвращается, и всё рассыпается, потому что план держался на настроении.</p>
+          <div class="card__line"></div>
+        </article>
+        <article class="card reveal" data-reveal data-delay="80">
+          <div class="card__num">02</div>
+          <h3>Всё сразу</h3>
+          <p>15 новых привычек, 4 проекта, спортзал и подъём в 5:00. Через неделю — выгорание и вина. Перегруз убивает быстрее лени.</p>
+          <div class="card__line"></div>
+        </article>
+        <article class="card reveal" data-reveal data-delay="160">
+          <div class="card__num">03</div>
+          <h3>Прогресс не виден</h3>
+          <p>Ты стараешься, но не можешь доказать себе, что сдвинулся. Без измеримых метрик мозг решает: «ничего не меняется» — и отключает усилие.</p>
+          <div class="card__line"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- СИСТЕМА / 4 ОПОРЫ -->
+  <section class="section section--alt" id="system">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div>
+          <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Архитектура</div>
+          <h2 class="section__title reveal" data-reveal>Четыре опоры.<br /><span class="grad">Одна система.</span></h2>
+        </div>
+        <p class="section__lead section__lead--right reveal" data-reveal>
+          Развитие ломается, когда прокачивают что-то одно. APEX держит баланс четырёх
+          контуров — каждый день, без исключений.
+        </p>
+      </div>
+
+      <div class="pillars reveal" data-reveal>
+        <div class="pillars__tabs" role="tablist" aria-label="Направления системы">
+          <button class="pillar-tab is-active" role="tab" aria-selected="true" aria-controls="pillarBody" data-pillar="body">
+            <span class="pillar-tab__ico">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="pillar-tab__txt"><strong>Тело</strong><small>Энергия и ресурс</small></span>
+            <span class="pillar-tab__idx">01</span>
+          </button>
+          <button class="pillar-tab" role="tab" aria-selected="false" aria-controls="pillarBody" data-pillar="mind">
+            <span class="pillar-tab__ico">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4a4 4 0 0 0-4 4v.5A3.5 3.5 0 0 0 6 12a3.5 3.5 0 0 0 2 3.1V16a4 4 0 0 0 8 0v-.9A3.5 3.5 0 0 0 18 12a3.5 3.5 0 0 0-2-3.5V8a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8v8" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="pillar-tab__txt"><strong>Разум</strong><small>Фокус и мышление</small></span>
+            <span class="pillar-tab__idx">02</span>
+          </button>
+          <button class="pillar-tab" role="tab" aria-selected="false" aria-controls="pillarBody" data-pillar="will">
+            <span class="pillar-tab__ico">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13 2c.6 3.6-1.2 5-2.4 6.6C9.3 10.3 8.5 11.9 9.7 14c-1.3-.3-2-1.4-2.2-2.4C6.2 13 5 15 5 17a7 7 0 0 0 14 0c0-5-3.4-8.2-6-15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="pillar-tab__txt"><strong>Дисциплина</strong><small>Воля и режим</small></span>
+            <span class="pillar-tab__idx">03</span>
+          </button>
+          <button class="pillar-tab" role="tab" aria-selected="false" aria-controls="pillarBody" data-pillar="env">
+            <span class="pillar-tab__ico">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5S14.5 18.1 12 20.5C9.5 18.1 8.2 15.1 8.2 12S9.5 5.9 12 3.5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="pillar-tab__txt"><strong>Среда</strong><small>Окружение и связи</small></span>
+            <span class="pillar-tab__idx">04</span>
+          </button>
+        </div>
+
+        <div class="pillars__body" id="pillarBody" role="tabpanel" aria-live="polite">
+          <div class="pillars__content" id="pillarContent">
+            <div class="pillars__kicker" id="pillarKicker">ОПОРА 01 · ТЕЛО</div>
+            <h3 id="pillarTitle">Энергия — валюта любого роста</h3>
+            <p id="pillarText">
+              Без ресурса любая дисциплина превращается в насилие над собой. Мы собираем базу:
+              сон, силовые, кардио, питание и восстановление — в измеримые метрики, а не в обещания.
+            </p>
+            <ul class="check-list" id="pillarList">
+              <li>Протокол сна 7–8 часов с трекингом качества</li>
+              <li>3 силовые + 2 кардио в неделю по прогрессии</li>
+              <li>Питание под задачу: энергия, а не диета</li>
+            </ul>
+            <div class="pillars__stat">
+              <div><strong id="pillarStat">+34%</strong><span id="pillarStatLabel">к уровню энергии за 30 дней</span></div>
+              <div class="pillars__waves" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="pillars__visual" aria-hidden="true">
+            <div class="hud">
+              <div class="hud__ring"></div>
+              <div class="hud__ring hud__ring--2"></div>
+              <div class="hud__core" id="hudCore">01</div>
+              <div class="hud__tag hud__tag--a" id="hudTagA">СОН</div>
+              <div class="hud__tag hud__tag--b" id="hudTagB">СИЛА</div>
+              <div class="hud__tag hud__tag--c" id="hudTagC">ПУЛЬС</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДИАГНОСТИКА -->
+  <section class="section" id="diagnostic">
+    <div class="container">
+      <div class="quiz">
+        <div class="quiz__intro reveal" data-reveal>
+          <div class="eyebrow"><span class="eyebrow__dot"></span>Бесплатно · 60 секунд</div>
+          <h2 class="section__title">Диагностика<br /><span class="grad">точки старта</span></h2>
+          <p class="section__lead">
+            5 вопросов — и ты увидишь свой реальный уровень: где система уже держит,
+            а где ты теряешь энергию. Без регистрации и воды.
+          </p>
+          <ul class="quiz__meta">
+            <li><strong>5</strong><span>вопросов</span></li>
+            <li><strong>60</strong><span>секунд</span></li>
+            <li><strong>0</strong><span>спам-писем</span></li>
+          </ul>
+        </div>
+
+        <div class="quiz__card reveal" data-reveal data-delay="100">
+          <div class="quiz__progress"><span id="quizBar"></span></div>
+
+          <div class="quiz__step is-active" data-step="0">
+            <div class="quiz__count">Вопрос 1 / 5</div>
+            <h3>Как ты просыпаешься в будний день?</h3>
+            <div class="quiz__options">
+              <button class="opt" data-score="1"><span class="opt__key">A</span>По будильнику через силу, часто откладываю</button>
+              <button class="opt" data-score="2"><span class="opt__key">B</span>Встаю, но первые два часа — туман</button>
+              <button class="opt" data-score="3"><span class="opt__key">C</span>Бодро, есть ритуал и стабильное время</button>
+              <button class="opt" data-score="2"><span class="opt__key">D</span>По-разному, зависит от дня</button>
+            </div>
+          </div>
+
+          <div class="quiz__step" data-step="1">
+            <div class="quiz__count">Вопрос 2 / 5</div>
+            <h3>Сколько дней в неделю у тебя есть физическая нагрузка?</h3>
+            <div class="quiz__options">
+              <button class="opt" data-score="1"><span class="opt__key">A</span>Почти никогда</button>
+              <button class="opt" data-score="2"><span class="opt__key">B</span>1–2 раза, нерегулярно</button>
+              <button class="opt" data-score="3"><span class="opt__key">C</span>3–4 раза по плану</button>
+              <button class="opt" data-score="3"><span class="opt__key">D</span>5+ раз, включая восстановление</button>
+            </div>
+          </div>
+
+          <div class="quiz__step" data-step="2">
+            <div class="quiz__count">Вопрос 3 / 5</div>
+            <h3>Как выглядит твоя работа с фокусом?</h3>
+            <div class="quiz__options">
+              <button class="opt" data-score="1"><span class="opt__key">A</span>Постоянно переключаюсь на телефон</button>
+              <button class="opt" data-score="2"><span class="opt__key">B</span>Могу час, потом теряю нить</button>
+              <button class="opt" data-score="3"><span class="opt__key">C</span>2–3 часа глубокой работы почти каждый день</button>
+              <button class="opt" data-score="2"><span class="opt__key">D</span>Только под дедлайн</button>
+            </div>
+          </div>
+
+          <div class="quiz__step" data-step="3">
+            <div class="quiz__count">Вопрос 4 / 5</div>
+            <h3>Что происходит с твоими целями через месяц?</h3>
+            <div class="quiz__options">
+              <button class="opt" data-score="1"><span class="opt__key">A</span>Забываю, начинаю новые</button>
+              <button class="opt" data-score="2"><span class="opt__key">B</span>Помню, но не двигаюсь</button>
+              <button class="opt" data-score="3"><span class="opt__key">C</span>Веду трекер и вижу прогресс</button>
+              <button class="opt" data-score="2"><span class="opt__key">D</span>Двигаюсь рывками</button>
+            </div>
+          </div>
+
+          <div class="quiz__step" data-step="4">
+            <div class="quiz__count">Вопрос 5 / 5</div>
+            <h3>Кто тебя окружает каждый день?</h3>
+            <div class="quiz__options">
+              <button class="opt" data-score="1"><span class="opt__key">A</span>Люди, которые тянут вниз</button>
+              <button class="opt" data-score="2"><span class="opt__key">B</span>Нейтральное окружение, никто не растёт</button>
+              <button class="opt" data-score="3"><span class="opt__key">C</span>Есть те, кто двигает меня вперёд</button>
+              <button class="opt" data-score="3"><span class="opt__key">D</span>Сильное сообщество и наставники</button>
+            </div>
+          </div>
+
+          <div class="quiz__result" data-result hidden>
+            <div class="quiz__score">
+              <svg viewBox="0 0 120 120" class="ring ring--quiz" aria-hidden="true">
+                <circle class="ring__track" cx="60" cy="60" r="52" />
+                <circle class="ring__bar" id="quizRing" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="ring__value"><span id="quizScore">0</span><small>/15</small></div>
+            </div>
+            <div class="quiz__result-head">
+              <div class="pill" id="quizLevel">УРОВЕНЬ</div>
+              <h3 id="quizTitle">—</h3>
+              <p id="quizText">—</p>
+            </div>
+            <div class="quiz__result-actions">
+              <a href="#pricing" class="btn btn--primary">Забрать свой план</a>
+              <button class="btn btn--ghost" id="quizRestart">Пройти заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА / ROADMAP -->
+  <section class="section section--alt" id="program">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>90 дней</div>
+        <h2 class="section__title reveal" data-reveal>Не марафон мотивации.<br /><span class="grad">Четыре фазы трансформации.</span></h2>
+        <p class="section__lead reveal" data-reveal>
+          Каждая фаза длится ровно столько, сколько нужно, чтобы изменение стало
+          идентичностью, а не экспериментом.
+        </p>
+      </div>
+
+      <div class="roadmap">
+        <div class="roadmap__line" aria-hidden="true"><span id="roadmapFill"></span></div>
+
+        <article class="phase reveal" data-reveal>
+          <div class="phase__dot" aria-hidden="true"></div>
+          <div class="phase__card">
+            <div class="phase__top"><span class="pill">ДНИ 01–14</span><span class="phase__name">АУДИТ</span></div>
+            <h3>Найти утечки ресурса</h3>
+            <p>Замеряем реальность: сон, нагрузка, фокус, окружение. Убираем 20% действий, которые съедают 80% энергии.</p>
+            <ul><li>Диагностика и базовые метрики</li><li>Личная карта целей</li><li>Разгрузка календаря</li></ul>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-reveal>
+          <div class="phase__dot" aria-hidden="true"></div>
+          <div class="phase__card">
+            <div class="phase__top"><span class="pill">ДНИ 15–45</span><span class="phase__name">ФУНДАМЕНТ</span></div>
+            <h3>Собрать минимальную систему</h3>
+            <p>Три привычки, которые невозможно пропустить. Они становятся опорой, на которую навешивается всё остальное.</p>
+            <ul><li>Утренний и вечерний ритуал</li><li>Тренировки 3 раза в неделю</li><li>Глубокая работа 2 часа в день</li></ul>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-reveal>
+          <div class="phase__dot" aria-hidden="true"></div>
+          <div class="phase__card">
+            <div class="phase__top"><span class="pill">ДНИ 46–75</span><span class="phase__name">НАГРУЗКА</span></div>
+            <h3>Расширить зону мощности</h3>
+            <p>Добавляем объём и сложность. Мозг учится держать напряжение без падения в истощение.</p>
+            <ul><li>Прогрессия силовых и кардио</li><li>Проект с дедлайном</li><li>Публичные обязательства</li></ul>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-reveal>
+          <div class="phase__dot" aria-hidden="true"></div>
+          <div class="phase__card">
+            <div class="phase__top"><span class="pill pill--accent">ДНИ 76–90</span><span class="phase__name">ИДЕНТИЧНОСТЬ</span></div>
+            <h3>Стать человеком, который так живёт</h3>
+            <p>Рефлексия, закрепление и план на следующие 90 дней. Система остаётся, мотивация больше не нужна.</p>
+            <ul><li>Ретроспектива и метрики</li><li>Новый цикл целей</li><li>Доступ в закрытое сообщество</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕЖЕДНЕВНЫЙ ЦИКЛ -->
+  <section class="section" id="cycle">
+    <div class="container">
+      <div class="cycle">
+        <div class="cycle__copy">
+          <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Каждый день</div>
+          <h2 class="section__title reveal" data-reveal>Пять шагов,<br />которые не дают <span class="grad">слиться</span></h2>
+          <p class="section__lead reveal" data-reveal>
+            Система работает не на силе воли, а на цикле обратной связи. Ты всегда знаешь,
+            что делать дальше и почему это важно именно сегодня.
+          </p>
+          <a href="#pricing" class="btn btn--outline reveal" data-reveal>Посмотреть тарифы</a>
+        </div>
+
+        <ol class="steps reveal" data-reveal>
+          <li><span class="steps__n">01</span><div><strong>Утренний бриф</strong><p>60 секунд: главная задача дня и уровень энергии.</p></div></li>
+          <li><span class="steps__n">02</span><div><strong>Якорь</strong><p>Одно действие, которое выполняется при любом раскладе.</p></div></li>
+          <li><span class="steps__n">03</span><div><strong>Глубокая работа</strong><p>90 минут без телефона и переключений.</p></div></li>
+          <li><span class="steps__n">04</span><div><strong>Тренировка</strong><p>Тело получает нагрузку по плану, а не по настроению.</p></div></li>
+          <li><span class="steps__n">05</span><div><strong>Вечерний разбор</strong><p>3 строки в дневнике: сделал / не сделал / вывод.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТЫ -->
+  <section class="section section--alt" id="results">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Результаты</div>
+        <h2 class="section__title reveal" data-reveal>Изменения, которые<br /><span class="grad">видно в цифрах</span></h2>
+      </div>
+
+      <div class="stats reveal" data-reveal>
+        <div class="stat"><strong data-count="12400" data-suffix="+">0</strong><span>участников в системе</span></div>
+        <div class="stat"><strong data-count="87" data-suffix="%">0</strong><span>доходят до 90-го дня</span></div>
+        <div class="stat"><strong data-count="41" data-suffix="%">0</strong><span>рост продуктивности</span></div>
+        <div class="stat"><strong data-count="4.9">0</strong><span>средняя оценка программы</span></div>
+      </div>
+
+      <div class="grid grid--3 testimonials">
+        <figure class="quote reveal" data-reveal>
+          <div class="quote__stars" aria-label="5 из 5">★★★★★</div>
+          <blockquote>«Раньше я начинал заново каждые три недели. Сейчас 140-й день подряд — и это уже не подвиг, а просто режим. Впервые не хочется всё бросить».</blockquote>
+          <figcaption><span class="quote__av">А</span><div><strong>Артём К.</strong><small>продуктовый дизайнер · Москва</small></div></figcaption>
+        </figure>
+        <figure class="quote reveal" data-reveal data-delay="80">
+          <div class="quote__stars" aria-label="5 из 5">★★★★★</div>
+          <blockquote>«Самое ценное — диагностика. Оказалось, я не ленивый, у меня просто не было сна и ресурса. Через месяц энергия выросла так, что планы стали выполняться сами».</blockquote>
+          <figcaption><span class="quote__av quote__av--v">М</span><div><strong>Марина Д.</strong><small>основательница студии · Санкт-Петербург</small></div></figcaption>
+        </figure>
+        <figure class="quote reveal" data-reveal data-delay="160">
+          <div class="quote__stars" aria-label="5 из 5">★★★★★</div>
+          <blockquote>«Я скептик и всё проверяю. Но система честная: не обещает лёгкость, а даёт структуру. За 90 дней закрыл два проекта, которые тянул полтора года».</blockquote>
+          <figcaption><span class="quote__av quote__av--b">Д</span><div><strong>Дмитрий С.</strong><small>инженер · Берлин</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТАРИФЫ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section__head">
+        <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Доступ</div>
+        <h2 class="section__title reveal" data-reveal>Выбери глубину<br /><span class="grad">погружения</span></h2>
+        <p class="section__lead reveal" data-reveal>Без скрытых платежей. Отмена в один клик. Гарантия возврата 14 дней.</p>
+
+        <div class="billing reveal" data-reveal>
+          <button class="billing__btn is-active" data-billing="month" aria-pressed="true">Месяц</button>
+          <button class="billing__btn" data-billing="year" aria-pressed="false">Год <span class="billing__save">−30%</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal" data-reveal>
+          <div class="plan__head">
+            <h3>Старт</h3>
+            <p>Попробовать систему без обязательств</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">₽</span><span class="plan__val" data-month="0" data-year="0">0</span>
+            <span class="plan__per" data-per>навсегда</span>
+          </div>
+          <ul class="plan__features">
+            <li>Диагностика точки старта</li>
+            <li>Базовый трекер привычек</li>
+            <li>7 дней программы</li>
+            <li class="is-off">Ежедневные брифы</li>
+            <li class="is-off">Разбор от куратора</li>
+          </ul>
+          <button class="btn btn--outline btn--block" data-plan="Старт">Начать бесплатно</button>
+        </article>
+
+        <article class="plan plan--featured reveal" data-reveal data-delay="80">
+          <div class="plan__badge">ВЫБОР 78%</div>
+          <div class="plan__head">
+            <h3>Эволюция</h3>
+            <p>Полный 90-дневный цикл с сопровождением</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">₽</span><span class="plan__val" data-month="2990" data-year="2090">2 990</span>
+            <span class="plan__per" data-per>в месяц</span>
+          </div>
+          <ul class="plan__features">
+            <li>Всё из «Старта»</li>
+            <li>90 дней программы и трекинга</li>
+            <li>Ежедневные брифы и напоминания</li>
+            <li>Разбор от куратора раз в неделю</li>
+            <li>Закрытое сообщество</li>
+          </ul>
+          <button class="btn btn--primary btn--block" data-plan="Эволюция">Занять место</button>
+        </article>
+
+        <article class="plan reveal" data-reveal data-delay="160">
+          <div class="plan__head">
+            <h3>APEX</h3>
+            <p>Личное сопровождение и кастомная система</p>
+          </div>
+          <div class="plan__price">
+            <span class="plan__cur">₽</span><span class="plan__val" data-month="9900" data-year="6930">9 900</span>
+            <span class="plan__per" data-per>в месяц</span>
+          </div>
+          <ul class="plan__features">
+            <li>Всё из «Эволюции»</li>
+            <li>Персональный наставник</li>
+            <li>Созвон-аудит каждые 2 недели</li>
+            <li>Кастомный протокол сна и тренировок</li>
+            <li>Приоритетная поддержка 24/7</li>
+          </ul>
+          <button class="btn btn--outline btn--block" data-plan="APEX">Запросить доступ</button>
+        </article>
+      </div>
+
+      <p class="plans__note reveal" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v6c0 4.2-3.2 7.9-8 9-4.8-1.1-8-4.8-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12.5l2 2 4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Оплата картой или СБП. 14 дней на возврат без вопросов.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head">
+        <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Вопросы</div>
+        <h2 class="section__title reveal" data-reveal>Что обычно спрашивают</h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item reveal" data-reveal>
+          <summary>Сколько времени нужно в день?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>От 25 минут на старте до 60–90 минут к третьей фазе. Система адаптируется под твой график: если день загружен, остаётся якорное действие, и серия не рвётся.</p></div>
+        </details>
+        <details class="faq__item reveal" data-reveal>
+          <summary>Это очередные курсы с видео?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>Нет. Контента здесь минимум — он нужен только чтобы объяснить «почему». Остальное — действия, трекер и обратная связь. Ты не смотришь, ты делаешь.</p></div>
+        </details>
+        <details class="faq__item reveal" data-reveal>
+          <summary>Что если я сорвусь и пропущу дни?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>Срыв — часть системы. Внутри есть протокол возврата: он перезапускает цикл без чувства вины и без потери прогресса. Никто не вычёркивает тебя за пропуск.</p></div>
+        </details>
+        <details class="faq__item reveal" data-reveal>
+          <summary>Подойдёт ли, если у меня ненормированный график?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>Да. Опоры привязаны к событиям, а не к часам: «после пробуждения», «перед первой задачей». Это устойчивее фиксированного расписания.</p></div>
+        </details>
+        <details class="faq__item reveal" data-reveal>
+          <summary>Можно оплатить из-за границы?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>Да, карты Visa / Mastercard и криптовалюта. Если платёж не проходит — напиши в поддержку, подберём рабочий способ.</p></div>
+        </details>
+        <details class="faq__item reveal" data-reveal>
+          <summary>Есть ли гарантия результата?<span class="faq__ico" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>Гарантируем систему, инструменты и поддержку — и возврат денег в течение 14 дней, если формат не подойдёт. Результат зависит от действий, но 87% участников доходят до финала.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛЬНЫЙ CTA -->
+  <section class="cta" id="start">
+    <div class="cta__bg" aria-hidden="true"><div class="orb orb--lime orb--big"></div><div class="orb orb--violet"></div></div>
+    <div class="container cta__inner">
+      <div class="eyebrow reveal" data-reveal><span class="eyebrow__dot"></span>Следующий поток — 1 декабря</div>
+      <h2 class="cta__title reveal" data-reveal>Через 90 дней ты будешь<br /><span class="grad">другой версией себя.</span></h2>
+      <p class="cta__lead reveal" data-reveal>Вопрос только в том, начнёшь ли ты сегодня или снова «с понедельника».</p>
+
+      <form class="cta__form reveal" data-reveal id="signupForm" novalidate>
+        <label class="sr-only" for="email">Электронная почта</label>
+        <input type="email" id="email" name="email" placeholder="твой@email.ru" autocomplete="email" required />
+        <button type="submit" class="btn btn--primary btn--lg">
+          Начать эволюцию
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="cta__hint reveal" data-reveal id="formHint">Никакого спама. Только доступ и первые шаги.</p>
+      <div class="cta__checks reveal" data-reveal>
+        <span>✓ 14 дней на возврат</span><span>✓ Отмена в один клик</span><span>✓ Старт за 3 минуты</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="logo" href="#top">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 29 27H3L16 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 15 22 26H10l6-11Z" fill="currentColor"/></svg>
+        </span>
+        <span class="logo__text">APEX<span>EVOLUTION</span></span>
+      </a>
+      <p>Операционная система личного развития.<br />Тело. Разум. Дисциплина. Среда.</p>
+    </div>
+
+    <nav class="footer__cols" aria-label="Навигация в подвале">
+      <div>
+        <h4>Продукт</h4>
+        <a href="#system">Система</a>
+        <a href="#program">Программа</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#diagnostic" data-quiz-jump>Диагностика</a>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <a href="#results">Результаты</a>
+        <a href="#faq">FAQ</a>
+        <a href="#start">Контакты</a>
+        <a href="#start">Политика</a>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <a href="#start">Telegram</a>
+        <a href="#start">YouTube</a>
+        <a href="#start">hello@apex.evolution</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© <span id="year">2026</span> APEX EVOLUTION. Все права защищены.</span>
+    <span class="footer__made">Сделано для тех, кто выбирает систему</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
